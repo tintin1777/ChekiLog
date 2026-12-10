@@ -412,6 +412,76 @@ button{cursor:pointer;border:0;background:none}
   gap:10px;font-size:12px;line-height:1.5
 }
 
+
+/* Search Clear, Batch Select Mode, Integrated Combobox & Batch Edit Modal */
+.search-wrap{position:relative;display:inline-flex;align-items:center}
+.search-wrap .search{padding-right:28px}
+.search-clear{
+  position:absolute;right:8px;width:18px;height:18px;border-radius:50%;
+  background:#e5dfd0;color:#62705d;font-size:11px;display:grid;place-items:center;line-height:1
+}
+.select-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:#edf3ea;border:1px solid #cddcc4;border-radius:16px;padding:10px 14px;
+  margin-bottom:14px;box-shadow:0 6px 18px #536b4c14
+}
+.select-bar-info{font-size:13px;font-weight:700;color:var(--deep)}
+.select-bar-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.photo-card.selectable{cursor:pointer}
+.photo-card.selected{
+  border-color:var(--green);box-shadow:0 0 0 2px var(--green),0 10px 24px #4d6b4724;
+  transform:translateY(-2px)
+}
+.sel-check{
+  position:absolute;top:12px;left:12px;z-index:3;width:24px;height:24px;border-radius:50%;
+  background:#fffdf8eb;border:2px solid #b8c7b0;color:transparent;font-size:13px;font-weight:800;
+  display:grid;place-items:center;box-shadow:0 2px 6px #00000018;transition:.14s
+}
+.photo-card.selected .sel-check{background:var(--green);border-color:var(--green);color:#fff}
+
+.combo-wrap{position:relative;width:100%}
+.combo-wrap input{padding-right:26px!important}
+.combo-caret{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  font-size:10px;color:#939683;pointer-events:none
+}
+.combo-menu{
+  position:fixed;z-index:95;background:#fffefb;border:1px solid #dfd7c6;border-radius:14px;
+  box-shadow:0 14px 36px #3a463526;padding:5px;max-height:210px;overflow-y:auto;display:none
+}
+.combo-menu.show{display:block}
+.combo-opt{
+  width:100%;text-align:left;padding:7px 10px;border-radius:9px;font-size:12px;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;transition:.1s
+}
+.combo-opt:hover,.combo-opt.active{background:#edf3ea;color:var(--deep);font-weight:600}
+.combo-empty{padding:8px 10px;font-size:11px;color:#989a87;text-align:center}
+
+.be-top-card{
+  background:linear-gradient(180deg,#f8f5ec,#f3efe4);border:1px solid #e4dccb;
+  border-radius:18px;padding:14px;margin-bottom:14px
+}
+.be-top-title{font-size:13px;font-weight:700;color:var(--deep);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.be-top-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.be-item{
+  display:grid;grid-template-columns:72px 1fr;gap:12px;background:#faf7ef;
+  border:1px solid #e6decb;border-radius:16px;padding:11px;align-items:start
+}
+.be-item img{width:72px;height:94px;object-fit:cover;border-radius:9px;background:#efe8dc}
+.be-item-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.be-item-grid2{display:grid;grid-template-columns:1.2fr 1.5fr auto;gap:7px;margin-top:7px;align-items:center}
+.be-item input{width:100%;border:1px solid #e2dacb;border-radius:8px;padding:6px 9px;font-size:12px;background:#fff;outline:none}
+.be-sync-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.be-sync-btn{
+  background:#fff;border:1px solid #dde6d7;color:#556b50;border-radius:999px;
+  padding:3px 10px;font-size:10.5px;font-weight:600;transition:.14s
+}
+.be-sync-btn:hover{background:#edf3ea;border-color:#b8ccb0}
+@media(max-width:760px){
+  .be-top-grid,.be-item-grid{grid-template-columns:1fr 1fr}
+  .be-item-grid2{grid-template-columns:1fr}
+}
+
 /* Modals & Batch Staging Desk */
 .overlay{position:fixed;inset:0;background:#34433466;z-index:30;display:none;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(5px)}
 .overlay.show{display:flex}
@@ -574,10 +644,25 @@ button{cursor:pointer;border:0;background:none}
       <div class="section-head">
         <div><h2>全部拍立得</h2><p>点击任意拍立得可 3D 翻转查看背面手写回忆</p></div>
         <div class="gallery-tools">
-          <input class="search" id="search" placeholder="搜索偶像、团体、活动或标签…">
-          <select class="filter" id="kindFilter"><option value="all">全部类型</option><option value="solo">🌸 仅单人拍立得</option><option value="duo">💞 仅双人合照</option></select>
+          <div class="search-wrap">
+            <input class="search" id="search" placeholder="搜索偶像、团体、活动或标签…">
+            <button type="button" class="search-clear hidden" id="clearSearchBtn" title="清除搜索">×</button>
+          </div>
+          <select class="filter" id="kindFilter"><option value="all">全部类型</option><option value="solo">🌸 仅单人拍立得</option><option value="duo">💞 仅双人合照</option><option value="incomplete">📝 待补全信息</option></select>
           <button type="button" class="fav-chip" id="favOnlyBtn">★ 星标珍藏</button>
           <select class="filter" id="sort"><option value="new">最新收藏</option><option value="old">最早收藏</option><option value="date">拍摄日期</option></select>
+          <button type="button" class="soft-btn" id="toggleSelectBtn" style="height:34px;padding:0 12px">☑ 批量管理</button>
+        </div>
+      </div>
+      <div class="select-bar hidden" id="selectBar">
+        <div class="select-bar-info">已选 <span id="selCount">0</span> 张拍立得</div>
+        <div class="select-bar-actions">
+          <button type="button" class="secondary" id="selAllBtn" style="padding:6px 12px">全选当前</button>
+          <button type="button" class="secondary" id="selNoneBtn" style="padding:6px 12px">取消全选</button>
+          <button type="button" class="secondary" id="selFavBtn" style="padding:6px 12px">★ 批量星标</button>
+          <button type="button" class="primary" id="selEditBtn" style="padding:6px 14px">✏️ 批量编辑</button>
+          <button type="button" class="danger" id="selDelBtn" style="padding:6px 12px">删除所选</button>
+          <button type="button" class="secondary" id="selDoneBtn" style="padding:6px 12px">完成</button>
         </div>
       </div>
       <div class="photo-grid" id="photoGrid"></div>
@@ -689,13 +774,13 @@ button{cursor:pointer;border:0;background:none}
     <p class="sub" id="editorDesc" style="margin-top:0">上方填写本场 Live 的共同日期（手动登记，不使用相册时间）与活动名；下方每张照片可<strong>独立选择所属团体与成员</strong>。</p>
     <div class="form-grid">
       <div class="field full" id="filePickField"><label>选择拍立得图片（支持一次多选）*</label><input type="file" id="photoFile" accept="image/*" multiple></div>
-      <div class="field"><label>共同拍摄日期（手动登记）</label><input id="date" type="date"><div class="history-chips" id="hist-date"></div></div>
-      <div class="field"><label>共同活动 / Live 名称</label><input id="event" placeholder="例如：Twoman"><div class="history-chips" id="hist-event"></div></div>
-      <div class="field full"><label>共同标签（逗号分隔，点击累加）</label><input id="tags" placeholder="初见, 纪念, 最喜欢"><div class="history-chips" id="hist-tags"></div></div>
+      <div class="field"><label>共同拍摄日期（手动登记）</label><input id="date" type="date"></div>
+      <div class="field"><label>共同活动 / Live 名称（点击可下拉选择）</label><div class="combo-wrap"><input id="event" placeholder="选择或输入活动名，如 Twoman"><span class="combo-caret">▾</span></div></div>
+      <div class="field full"><label>共同标签（逗号分隔，点击可下拉累加）</label><div class="combo-wrap"><input id="tags" placeholder="初见, 纪念, 最喜欢"><span class="combo-caret">▾</span></div></div>
       <div class="field full hidden" id="singleKindField"><label>拍摄类型（双人合照在分享网页中会自动隐藏）</label><div class="kind-pills" id="singleKindPills"><button type="button" class="kind-pill active" data-kind="solo">🌸 小偶像单人</button><button type="button" class="kind-pill duo" data-kind="duo">💞 双人合照</button></div></div>
-      <div class="field hidden" id="singleGroupField"><label>所属团体</label><input id="group" placeholder="例如：ReaLume"><div class="history-chips" id="hist-group"></div></div>
-      <div class="field hidden" id="singleIdolField"><label>偶像成员</label><input id="idol" placeholder="例如：富田"><div class="history-chips" id="hist-idol"></div></div>
-      <div class="field full hidden" id="singleNoteField"><label>这张 Cheki 的回忆</label><textarea id="note" placeholder="写下当时想记住的事情……"></textarea><div class="history-chips" id="hist-note"></div></div>
+      <div class="field hidden" id="singleGroupField"><label>所属团体（点击可下拉选择）</label><div class="combo-wrap"><input id="group" placeholder="选择或输入团体名，如 ReaLume"><span class="combo-caret">▾</span></div></div>
+      <div class="field hidden" id="singleIdolField"><label>偶像成员（点击可下拉选择）</label><div class="combo-wrap"><input id="idol" placeholder="选择或输入成员名，如 富田"><span class="combo-caret">▾</span></div></div>
+      <div class="field full hidden" id="singleNoteField"><label>这张 Cheki 的回忆</label><textarea id="note" placeholder="写下当时想记住的事情……"></textarea></div>
     </div>
     <div class="batch-top-bar hidden" id="batchTopBar"><span>批量设置本批照片类型：</span><div class="kind-pills"><button type="button" class="kind-pill active" id="batchAllSolo">🌸 全部设为单人</button><button type="button" class="kind-pill duo" id="batchAllDuo">💞 全部设为双人合照</button></div></div>
     <div class="batch-list hidden" id="batchList"></div>
@@ -706,6 +791,40 @@ button{cursor:pointer;border:0;background:none}
     </div>
   </div>
 </div>
+
+<!-- 已上传拍立得 · 多选批量编辑弹窗 -->
+<div class="overlay" id="batchEditModal">
+  <div class="modal wide">
+    <div class="modal-head">
+      <h3 id="beTitle">批量编辑拍立得</h3>
+      <button class="close" data-close="batchEditModal">×</button>
+    </div>
+    <div class="be-top-card">
+      <div class="be-top-title">
+        <span>✨ 统一设置（只填你想统一修改的项，留空项保持原样）</span>
+        <button type="button" class="primary" id="beApplyTopBtn" style="padding:6px 14px">⬇ 应用到下方全部已选</button>
+      </div>
+      <div class="be-top-grid">
+        <div class="field"><label>所属团体</label><div class="combo-wrap"><input id="beGroup" placeholder="下拉选择或输入"><span class="combo-caret">▾</span></div></div>
+        <div class="field"><label>偶像成员</label><div class="combo-wrap"><input id="beIdol" placeholder="下拉选择或输入"><span class="combo-caret">▾</span></div></div>
+        <div class="field"><label>拍摄日期</label><input id="beDate" type="date"></div>
+        <div class="field"><label>活动 / Live</label><div class="combo-wrap"><input id="beEvent" placeholder="下拉选择或输入"><span class="combo-caret">▾</span></div></div>
+        <div class="field"><label>统一标签（覆盖或填新标签）</label><div class="combo-wrap"><input id="beTags" placeholder="如：初见, 纪念"><span class="combo-caret">▾</span></div></div>
+        <div class="field"><label>拍摄类型</label><select id="beKind"><option value="">保持原样</option><option value="solo">🌸 单人拍立得</option><option value="duo">💞 双人合照</option></select></div>
+        <div class="field"><label>星标状态</label><select id="beFav"><option value="">保持原样</option><option value="1">★ 全部设为星标</option><option value="0">☆ 全部取消星标</option></select></div>
+        <div class="field"><label>统一回忆备注</label><input id="beNote" placeholder="留空则不覆盖"></div>
+      </div>
+    </div>
+    <p class="sub" style="margin:0 0 8px">下方可<strong>逐张微调</strong>任意信息；修改某一张后，也可点击该卡片上的<strong>「同步到全部」</strong>按键把它的信息复制到其余所选拍立得。</p>
+    <div class="batch-list" id="beList"></div>
+    <div class="modal-actions">
+      <button type="button" class="secondary" data-close="batchEditModal">取消</button>
+      <button type="button" class="primary" id="saveBatchEditBtn">保存全部修改</button>
+    </div>
+  </div>
+</div>
+
+<div class="combo-menu" id="comboMenu"></div>
 
 <!-- 3D 翻转拍立得查看器 -->
 <div class="overlay" id="viewer">
@@ -848,7 +967,7 @@ button{cursor:pointer;border:0;background:none}
 <script type="module">
 const DB='cheki-memory-garden', STORE='photos', LS_KEY='cheki-memory-garden-ls', HIST_KEY='cheki-memory-garden-history', THEME_KEY='cheki-idol-themes', PIN_KEY='cheki-privacy-pin-hash';
 let db=null, useLS=false, photos=[], editingId=null, batchEntries=[], readOnlyMode=false;
-let binderPageIdx=0, blogGroup=null, blogIdol=null, favOnly=false, singleKind='solo';
+let binderPageIdx=0, blogGroup=null, blogIdol=null, favOnly=false, singleKind='solo', selectMode=false, selectedIds=new Set(), lastClickedIdx=-1, batchEditDrafts=[];
 let rankYear=String(new Date().getFullYear()), rankScope='year', selectedMonth=null, lastPosterUrl='';
 let fortuneDeck=[], lastFortuneIdx=-1, yiDeck=[], lastYi='', jiDeck=[], lastJi='', itemDeck=[], lastItem='';
 const $=id=>document.getElementById(id);
@@ -960,31 +1079,84 @@ function saveHistoryEntry(base){
   (base.tags||[]).forEach(t=>pushTop('tags',t));
   try{localStorage.setItem(HIST_KEY,JSON.stringify(h))}catch(e){}
 }
-function renderHistoryChips(){
-  const h=loadHistory();
-  const bindSingle=(inputId,histKey)=>{
-    const box=$('hist-'+histKey),inp=$(inputId);if(!box||!inp)return;
-    box.innerHTML='';
-    for(const val of h[histKey].slice(0,12)){
-      const c=document.createElement('button');c.type='button';
-      c.className='chip'+(inp.value.trim()===val?' active':'');
-      c.textContent=histKey==='note'?(val.length>15?val.slice(0,15)+'…':val):val;
-      c.onclick=()=>{inp.value=val;renderHistoryChips()};
-      box.append(c);
-    }
-  };
-  bindSingle('idol','idol');bindSingle('group','group');bindSingle('date','date');bindSingle('event','event');bindSingle('note','note');
-  const tagBox=$('hist-tags'),tagInp=$('tags');tagBox.innerHTML='';
-  const curTags=()=>tagInp.value.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
-  for(const t of h.tags.slice(0,16)){
-    const active=curTags().includes(t);
-    const c=document.createElement('button');c.type='button';c.className='chip'+(active?' active':'');
-    c.textContent=(active?'✓ ':'+ ')+t;
-    c.onclick=()=>{let l=curTags();l=l.includes(t)?l.filter(x=>x!==t):[...l,t];tagInp.value=l.join(', ');renderHistoryChips()};
-    tagBox.append(c);
-  }
+const comboMenu=$('comboMenu');
+let activeCombo=null;
+function closeCombo(){comboMenu.classList.remove('show');activeCombo=null}
+function getIdolToGroupMap(){
+  const m={};
+  [...photos].sort((a,b)=>(a.updatedAt||a.createdAt||0)-(b.updatedAt||b.createdAt||0)).forEach(p=>{
+    if(p.idol&&p.group)m[p.idol.trim()]=p.group.trim();
+  });
+  return m;
 }
-['idol','group','date','event','tags','note'].forEach(id=>$(id).addEventListener('input',renderHistoryChips));
+function openComboFor(input,histKey,opts={}){
+  const h=loadHistory();
+  const list=h[histKey]||[];
+  const q=(histKey==='tags'?'':input.value.trim().toLowerCase());
+  const filtered=q?list.filter(v=>v.toLowerCase().includes(q)):list;
+  const items=(filtered.length?filtered:list).slice(0,24);
+  comboMenu.innerHTML='';
+  if(!items.length){
+    comboMenu.innerHTML='<div class="combo-empty">暂无历史记录，直接输入即可自动记住 ✿</div>';
+  }else{
+    const curTags=histKey==='tags'?input.value.split(/[,，]/).map(x=>x.trim()).filter(Boolean):[];
+    items.forEach(val=>{
+      const btn=document.createElement('button');btn.type='button';
+      const isTag=histKey==='tags', active=isTag?curTags.includes(val):input.value.trim()===val;
+      btn.className='combo-opt'+(active?' active':'');
+      btn.innerHTML=`<span>${isTag?(active?'✓ ':'+ '):''}${esc(val)}</span>${!isTag&&active?'<span style="font-size:10px">当前</span>':''}`;
+      btn.onmousedown=e=>{
+        e.preventDefault();
+        if(isTag){
+          let arr=input.value.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+          arr=arr.includes(val)?arr.filter(x=>x!==val):[...arr,val];
+          input.value=arr.join(', ');
+          input.dispatchEvent(new Event('input',{bubbles:true}));
+          openComboFor(input,histKey,opts);
+        }else{
+          input.value=val;
+          input.dispatchEvent(new Event('input',{bubbles:true}));
+          if(opts.onSelect)opts.onSelect(val);
+          closeCombo();
+        }
+      };
+      comboMenu.append(btn);
+    });
+  }
+  const r=input.getBoundingClientRect();
+  comboMenu.style.width=Math.max(170,r.width)+'px';
+  comboMenu.style.left=Math.min(window.innerWidth-Math.max(170,r.width)-10,Math.max(10,r.left))+'px';
+  const spaceBelow=window.innerHeight-r.bottom;
+  if(spaceBelow<190&&r.top>200){
+    comboMenu.style.top='auto';comboMenu.style.bottom=(window.innerHeight-r.top+4)+'px';
+  }else{
+    comboMenu.style.bottom='auto';comboMenu.style.top=(r.bottom+4)+'px';
+  }
+  comboMenu.classList.add('show');
+  activeCombo={input,histKey,opts};
+}
+function attachCombo(input,histKey,opts={}){
+  if(!input||input._comboBound)return;
+  input._comboBound=true;
+  input.setAttribute('autocomplete','off');
+  input.addEventListener('focus',()=>openComboFor(input,histKey,opts));
+  input.addEventListener('click',()=>openComboFor(input,histKey,opts));
+  input.addEventListener('input',()=>{if(activeCombo&&activeCombo.input===input)openComboFor(input,histKey,opts)});
+}
+document.addEventListener('pointerdown',e=>{
+  if(activeCombo&&!comboMenu.contains(e.target)&&e.target!==activeCombo.input)closeCombo();
+});
+function renderHistoryChips(){
+  const i2g=getIdolToGroupMap();
+  attachCombo($('group'),'group');
+  attachCombo($('idol'),'idol',{onSelect:val=>{if(!$('group').value.trim()&&i2g[val])$('group').value=i2g[val]}});
+  attachCombo($('event'),'event');
+  attachCombo($('tags'),'tags');
+  attachCombo($('beGroup'),'group');
+  attachCombo($('beIdol'),'idol',{onSelect:val=>{if(!$('beGroup').value.trim()&&i2g[val])$('beGroup').value=i2g[val]}});
+  attachCombo($('beEvent'),'event');
+  attachCombo($('beTags'),'tags');
+}
 
 function switchView(viewName){
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.view===viewName));
@@ -1033,16 +1205,34 @@ function renderTickets(){
 }
 
 $('favOnlyBtn').onclick=()=>{favOnly=!favOnly;$('favOnlyBtn').classList.toggle('active',favOnly);renderGallery()};
+$('clearSearchBtn').onclick=()=>{$('search').value='';$('clearSearchBtn').classList.add('hidden');renderGallery()};
 
-function renderGallery(){
+function getFilteredGalleryList(){
   let list=[...photos],q=$('search').value.trim().toLowerCase();
+  $('clearSearchBtn')?.classList.toggle('hidden',!q);
   const kf=$('kindFilter')?.value||'all';
   if(kf==='solo')list=list.filter(p=>p.kind!=='duo');
   else if(kf==='duo')list=list.filter(p=>p.kind==='duo');
+  else if(kf==='incomplete')list=list.filter(p=>!(p.idol||'').trim()||!(p.group||'').trim()||!(p.date||'').trim()||!(p.event||'').trim());
   if(favOnly)list=list.filter(p=>!!p.fav);
   if(q)list=list.filter(p=>[p.idol,p.group,p.event,p.note,...(p.tags||[])].join(' ').toLowerCase().includes(q));
   const sort=$('sort').value;
   list.sort((a,b)=>sort==='old'?a.createdAt-b.createdAt:sort==='date'?(b.date||'').localeCompare(a.date||''):b.createdAt-a.createdAt);
+  return list;
+}
+
+function updateSelectBar(){
+  const validIds=new Set(photos.map(p=>p.id));
+  selectedIds=new Set([...selectedIds].filter(id=>validIds.has(id)));
+  $('selectBar').classList.toggle('hidden',!selectMode||readOnlyMode);
+  $('toggleSelectBtn').classList.toggle('hidden',readOnlyMode);
+  $('toggleSelectBtn').textContent=selectMode?'✓ 退出管理':'☑ 批量管理';
+  $('selCount').textContent=selectedIds.size;
+}
+
+function renderGallery(){
+  updateSelectBar();
+  const list=getFilteredGalleryList();
   const grid=$('photoGrid');
   if(!list.length){
     grid.innerHTML=`<div class="empty"><div class="flower">🌷</div><strong>${photos.length?'没有找到符合条件的拍立得':'花园还在等待第一张 Cheki'}</strong><br>${readOnlyMode||photos.length?'':'<button class="primary" id="emptyAddBtn" style="margin-top:10px">＋ 打开胶片分拣台上传</button>'}</div>`;
@@ -1050,16 +1240,169 @@ function renderGallery(){
     return;
   }
   grid.innerHTML='';
-  for(const p of list){
-    const card=document.createElement('article');card.className='photo-card';
-    if(p.kind==='duo'&&!readOnlyMode){const db=document.createElement('span');db.className='duo-badge';db.textContent='💞 合照';card.append(db)}
+  list.forEach((p,idx)=>{
+    const card=document.createElement('article');
+    card.className='photo-card'+(selectMode?' selectable':'')+(selectMode&&selectedIds.has(p.id)?' selected':'');
+    if(selectMode){
+      const ck=document.createElement('span');ck.className='sel-check';ck.textContent='✓';card.append(ck);
+    }else if(p.kind==='duo'&&!readOnlyMode){
+      const db=document.createElement('span');db.className='duo-badge';db.textContent='💞 合照';card.append(db);
+    }
     if(p.fav){const st=document.createElement('span');st.className='fav-star-badge';st.textContent='★';card.append(st)}
     const img=document.createElement('img');setImgSrc(img,p.thumb||p.blob);
     const n=document.createElement('div');n.className='name';n.textContent=p.idol||'未命名';
     const m=document.createElement('div');m.className='meta';m.textContent=[p.group,p.date].filter(Boolean).join(' · ')||'点击查看';
-    card.append(img,n,m);card.onclick=()=>openViewer(p);grid.append(card);
-  }
+    card.append(img,n,m);
+    card.onclick=e=>{
+      if(!selectMode){openViewer(p);return}
+      if(e.shiftKey&&lastClickedIdx>=0){
+        const lo=Math.min(lastClickedIdx,idx),hi=Math.max(lastClickedIdx,idx);
+        for(let k=lo;k<=hi;k++)selectedIds.add(list[k].id);
+      }else{
+        if(selectedIds.has(p.id))selectedIds.delete(p.id);else selectedIds.add(p.id);
+      }
+      lastClickedIdx=idx;
+      renderGallery();
+    };
+    grid.append(card);
+  });
 }
+
+let selDelArmed=false, selDelTimer=null;
+function resetSelDelBtn(){
+  selDelArmed=false;clearTimeout(selDelTimer);
+  const b=$('selDelBtn');if(b){b.textContent='删除所选';b.style.background='';b.style.color=''}
+}
+$('toggleSelectBtn').onclick=()=>{selectMode=!selectMode;if(!selectMode)selectedIds.clear();lastClickedIdx=-1;resetSelDelBtn();renderGallery()};
+$('selDoneBtn').onclick=()=>{selectMode=false;selectedIds.clear();lastClickedIdx=-1;resetSelDelBtn();renderGallery()};
+$('selAllBtn').onclick=()=>{getFilteredGalleryList().forEach(p=>selectedIds.add(p.id));renderGallery()};
+$('selNoneBtn').onclick=()=>{selectedIds.clear();resetSelDelBtn();renderGallery()};
+$('selFavBtn').onclick=async()=>{
+  const targets=photos.filter(p=>selectedIds.has(p.id));
+  if(!targets.length){toast('请先勾选至少 1 张拍立得');return}
+  const allFav=targets.every(p=>!!p.fav);
+  for(const p of targets){p.fav=!allFav;p.updatedAt=Date.now();await put(p)}
+  await refresh();
+  toast(allFav?`已取消 ${targets.length} 张星标`:`已将 ${targets.length} 张设为星标 ★`);
+};
+$('selDelBtn').onclick=async()=>{
+  if(!selectedIds.size){toast('请先勾选要删除的拍立得');return}
+  const b=$('selDelBtn');
+  if(!selDelArmed){
+    selDelArmed=true;b.textContent=`确认删除 (${selectedIds.size}张)`;b.style.background='#c95b5b';b.style.color='#fff';
+    clearTimeout(selDelTimer);selDelTimer=setTimeout(resetSelDelBtn,4000);return;
+  }
+  const ids=[...selectedIds];resetSelDelBtn();
+  for(const id of ids)await del(id);
+  selectedIds.clear();selectMode=false;await refresh();
+  toast(`已删除 ${ids.length} 张拍立得`);
+};
+
+function renderBatchEditList(){
+  const box=$('beList');box.innerHTML='';
+  const i2g=getIdolToGroupMap();
+  batchEditDrafts.forEach((d,idx)=>{
+    const row=document.createElement('div');row.className='be-item';
+    const im=document.createElement('img');setImgSrc(im,d.thumb||d.blob);
+    const body=document.createElement('div');body.style.minWidth='0';
+
+    const g1=document.createElement('div');g1.className='be-item-grid';
+    const wrapG=document.createElement('div');wrapG.className='combo-wrap';
+    const inG=document.createElement('input');inG.placeholder='所属团体';inG.value=d.group||'';
+    wrapG.append(inG);wrapG.insertAdjacentHTML('beforeend','<span class="combo-caret">▾</span>');
+
+    const wrapI=document.createElement('div');wrapI.className='combo-wrap';
+    const inI=document.createElement('input');inI.placeholder='偶像成员';inI.value=d.idol||'';
+    wrapI.append(inI);wrapI.insertAdjacentHTML('beforeend','<span class="combo-caret">▾</span>');
+
+    const inD=document.createElement('input');inD.type='date';inD.value=d.date||'';
+
+    const wrapE=document.createElement('div');wrapE.className='combo-wrap';
+    const inE=document.createElement('input');inE.placeholder='活动 / Live';inE.value=d.event||'';
+    wrapE.append(inE);wrapE.insertAdjacentHTML('beforeend','<span class="combo-caret">▾</span>');
+
+    inG.oninput=()=>d.group=inG.value;
+    inI.oninput=()=>d.idol=inI.value;
+    inD.oninput=()=>d.date=inD.value;
+    inE.oninput=()=>d.event=inE.value;
+    attachCombo(inG,'group');
+    attachCombo(inI,'idol',{onSelect:val=>{if(!inG.value.trim()&&i2g[val]){inG.value=i2g[val];d.group=i2g[val]}}});
+    attachCombo(inE,'event');
+    g1.append(wrapG,wrapI,inD,wrapE);
+
+    const g2=document.createElement('div');g2.className='be-item-grid2';
+    const wrapT=document.createElement('div');wrapT.className='combo-wrap';
+    const inT=document.createElement('input');inT.placeholder='标签（逗号分隔）';inT.value=(d.tags||[]).join(', ');
+    wrapT.append(inT);wrapT.insertAdjacentHTML('beforeend','<span class="combo-caret">▾</span>');
+    inT.oninput=()=>{d.tags=inT.value.split(/[,，]/).map(x=>x.trim()).filter(Boolean)};
+    attachCombo(inT,'tags');
+
+    const inN=document.createElement('input');inN.placeholder='回忆备注';inN.value=d.note||'';
+    inN.oninput=()=>d.note=inN.value;
+
+    const rightPills=document.createElement('div');rightPills.style.cssText='display:flex;gap:5px;align-items:center;flex-wrap:wrap';
+    const kp=document.createElement('div');kp.className='kind-pills';
+    const bS=document.createElement('button');bS.type='button';bS.className='kind-pill'+(d.kind!=='duo'?' active':'');bS.textContent='🌸单人';
+    const bD=document.createElement('button');bD.type='button';bD.className='kind-pill duo'+(d.kind==='duo'?' active':'');bD.textContent='💞合照';
+    bS.onclick=()=>{d.kind='solo';bS.classList.add('active');bD.classList.remove('active')};
+    bD.onclick=()=>{d.kind='duo';bD.classList.add('active');bS.classList.remove('active')};
+    kp.append(bS,bD);
+    const bFav=document.createElement('button');bFav.type='button';bFav.className='fav-chip'+(d.fav?' active':'');bFav.style.padding='4px 9px';bFav.textContent=d.fav?'★':'☆';
+    bFav.onclick=()=>{d.fav=!d.fav;bFav.classList.toggle('active',d.fav);bFav.textContent=d.fav?'★':'☆'};
+    rightPills.append(kp,bFav);
+    g2.append(wrapT,inN,rightPills);
+
+    const sRow=document.createElement('div');sRow.className='be-sync-row';
+    const btnGI=document.createElement('button');btnGI.type='button';btnGI.className='be-sync-btn';btnGI.textContent='⇄ 团体+成员同步到全部';
+    btnGI.onclick=()=>{batchEditDrafts.forEach(x=>{x.group=d.group;x.idol=d.idol});renderBatchEditList();toast(`已将「${d.idol||d.group||'此项'}」同步到全部 ${batchEditDrafts.length} 张`)};
+    const btnDE=document.createElement('button');btnDE.type='button';btnDE.className='be-sync-btn';btnDE.textContent='⇄ 日期+活动同步到全部';
+    btnDE.onclick=()=>{batchEditDrafts.forEach(x=>{x.date=d.date;x.event=d.event});renderBatchEditList();toast(`已将日期与活动同步到全部 ${batchEditDrafts.length} 张`)};
+    const btnAll=document.createElement('button');btnAll.type='button';btnAll.className='be-sync-btn';btnAll.textContent='⇄ 全部属性同步到其他张';
+    btnAll.onclick=()=>{batchEditDrafts.forEach(x=>{x.group=d.group;x.idol=d.idol;x.date=d.date;x.event=d.event;x.tags=[...(d.tags||[])];x.kind=d.kind;x.note=d.note});renderBatchEditList();toast(`已将第 ${idx+1} 张信息同步到全部`)};
+    sRow.append(btnGI,btnDE,btnAll);
+
+    body.append(g1,g2,sRow);row.append(im,body);box.append(row);
+  });
+}
+
+$('selEditBtn').onclick=()=>{
+  const targets=photos.filter(p=>selectedIds.has(p.id));
+  if(!targets.length){toast('请先勾选至少 1 张拍立得');return}
+  batchEditDrafts=targets.map(p=>({...p,tags:[...(p.tags||[])],kind:p.kind==='duo'?'duo':'solo'}));
+  $('beTitle').textContent=`批量编辑拍立得（已选 ${targets.length} 张）`;
+  ['beGroup','beIdol','beDate','beEvent','beTags','beNote'].forEach(id=>$(id).value='');
+  $('beKind').value='';$('beFav').value='';
+  renderHistoryChips();
+  renderBatchEditList();
+  $('batchEditModal').classList.add('show');
+};
+
+$('beApplyTopBtn').onclick=()=>{
+  const g=$('beGroup').value.trim(),i=$('beIdol').value.trim(),dt=$('beDate').value,ev=$('beEvent').value.trim(),
+        tg=$('beTags').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean),
+        kd=$('beKind').value,fv=$('beFav').value,nt=$('beNote').value.trim();
+  if(!g&&!i&&!dt&&!ev&&!tg.length&&!kd&&!fv&&!nt){toast('请先在上方填写或选择要统一修改的项');return}
+  batchEditDrafts.forEach(d=>{
+    if(g)d.group=g;if(i)d.idol=i;if(dt)d.date=dt;if(ev)d.event=ev;
+    if(tg.length)d.tags=[...tg];if(kd)d.kind=kd;if(fv!=='')d.fav=(fv==='1');if(nt)d.note=nt;
+  });
+  renderBatchEditList();
+  toast(`已将统一设置应用到全部 ${batchEditDrafts.length} 张 ✿`);
+};
+
+$('saveBatchEditBtn').onclick=async()=>{
+  const btn=$('saveBatchEditBtn'),orig=btn.textContent;btn.disabled=true;btn.textContent='保存中…';
+  try{
+    for(const d of batchEditDrafts){
+      const rec={...d,group:(d.group||'').trim(),idol:(d.idol||'').trim(),event:(d.event||'').trim(),note:(d.note||'').trim(),updatedAt:Date.now()};
+      await put(rec);saveHistoryEntry(rec);
+    }
+    $('batchEditModal').classList.remove('show');
+    selectedIds.clear();selectMode=false;
+    await refresh();
+    toast(`已保存 ${batchEditDrafts.length} 张拍立得的修改 ✿`);
+  }catch(e){toast('保存失败：'+(e.message||e))}finally{btn.disabled=false;btn.textContent=orig}
+};
 
 function drawFromDeck(pool,deck,lastVal){
   if(!deck.length){
@@ -1547,32 +1890,8 @@ $('photoFile').onchange=()=>{
     entry._setKind=setKind;
     kp.append(bSolo,bDuo);kRow.append(kp);fields.append(kRow);
 
-    if(h.group.length){
-      const gRow=document.createElement('div');gRow.className='batch-chip-group';
-      gRow.innerHTML='<span class="batch-chip-label">团体:</span>';
-      h.group.slice(0,8).forEach(gName=>{
-        const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=gName;
-        c.onclick=()=>{inpGroup.value=gName;entry.group=gName;[...gRow.querySelectorAll('.chip')].forEach(x=>x.classList.remove('active'));c.classList.add('active')};
-        gRow.append(c);
-      });
-      fields.append(gRow);
-    }
-
-    if(h.idol.length){
-      const iRow=document.createElement('div');iRow.className='batch-chip-group';
-      iRow.innerHTML='<span class="batch-chip-label">成员:</span>';
-      h.idol.slice(0,10).forEach(name=>{
-        const c=document.createElement('button');c.type='button';c.className='chip';c.textContent='♡ '+name;
-        c.onclick=()=>{
-          inpIdol.value=name;entry.idol=name;
-          [...iRow.querySelectorAll('.chip')].forEach(x=>x.classList.remove('active'));c.classList.add('active');
-          if(!inpGroup.value.trim()&&idolToGroup[name]){inpGroup.value=idolToGroup[name];entry.group=idolToGroup[name]}
-        };
-        iRow.append(c);
-      });
-      fields.append(iRow);
-    }
-
+    attachCombo(inpGroup,'group');
+    attachCombo(inpIdol,'idol',{onSelect:val=>{if(!inpGroup.value.trim()&&idolToGroup[val]){inpGroup.value=idolToGroup[val];entry.group=idolToGroup[val]}}});
     row.append(im,fields);listEl.append(row);
   });
   $('savePhoto').textContent=`保存全部 (${batchEntries.length} 张)`;
@@ -1725,7 +2044,7 @@ $('backupFile').onchange=async()=>{
     const list=Array.isArray(obj)?obj:(Array.isArray(obj.photos)?obj.photos:(Array.isArray(obj.items)?obj.items:null));
     if(!list)throw new Error('JSON 中未找到 photos 列表');
     readOnlyMode=false;$('shareBanner').classList.add('hidden');
-    $('addBtn').classList.remove('hidden');$('quickUpload').classList.remove('hidden');$('kindFilter').classList.remove('hidden');
+    $('addBtn').classList.remove('hidden');$('quickUpload').classList.remove('hidden');$('kindFilter').classList.remove('hidden');$('toggleSelectBtn').classList.remove('hidden');
     let okCount=0;
     for(const item of list){
       if(!item||typeof item!=='object')continue;
@@ -1752,7 +2071,7 @@ $('backupFile').onchange=async()=>{
 $('saveSharedToMine').onclick=async()=>{
   readOnlyMode=false;for(const p of photos){await put({...p,id:p.id||uuid()});saveHistoryEntry(p)}
   if(location.hash.startsWith('#share='))history.replaceState(null,'',location.pathname+location.search);
-  $('shareBanner').classList.add('hidden');$('addBtn').classList.remove('hidden');$('quickUpload').classList.remove('hidden');$('kindFilter').classList.remove('hidden');
+  $('shareBanner').classList.add('hidden');$('addBtn').classList.remove('hidden');$('quickUpload').classList.remove('hidden');$('kindFilter').classList.remove('hidden');$('toggleSelectBtn').classList.remove('hidden');
   await refresh();toast('已保存到你的花园！');
 };
 
@@ -1813,7 +2132,7 @@ if(payload){
     if(!existing.length&&payload.photos.length)for(const p of payload.photos){await put(p);saveHistoryEntry(p)}
   }else{
     readOnlyMode=true;const hd=payload.hideDuo!==false;photos=hd?(payload.photos||[]).filter(p=>p.kind!=='duo'):(payload.photos||[]);
-    $('shareBanner').classList.remove('hidden');$('addBtn').classList.add('hidden');$('quickUpload').classList.add('hidden');$('kindFilter').classList.add('hidden');
+    $('shareBanner').classList.remove('hidden');$('addBtn').classList.add('hidden');$('quickUpload').classList.add('hidden');$('kindFilter').classList.add('hidden');$('toggleSelectBtn').classList.add('hidden');
   }
 }else{await ensureStorage()}
 updatePinUI();
