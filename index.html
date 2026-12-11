@@ -661,11 +661,13 @@ button{cursor:pointer;border:0;background:none}
           <button type="button" class="secondary" id="selNoneBtn" style="padding:6px 12px">取消全选</button>
           <button type="button" class="secondary" id="selFavBtn" style="padding:6px 12px">★ 批量星标</button>
           <button type="button" class="primary" id="selEditBtn" style="padding:6px 14px">✏️ 批量编辑</button>
+          <button type="button" class="secondary" id="selShareBtn" style="padding:6px 12px;background:#fbeeed;color:#93555a">🎀 导出专题分享册</button>
           <button type="button" class="danger" id="selDelBtn" style="padding:6px 12px">删除所选</button>
           <button type="button" class="secondary" id="selDoneBtn" style="padding:6px 12px">完成</button>
         </div>
       </div>
       <div class="photo-grid" id="photoGrid"></div>
+      <div style="text-align:center;margin-top:16px"><button type="button" class="secondary hidden" id="loadMoreBtn">加载更多拍立得</button></div>
     </section>
 
     <!-- 2. 透明活页卡册 -->
@@ -884,49 +886,53 @@ button{cursor:pointer;border:0;background:none}
 <!-- 分享与持久化备份弹窗 -->
 <div class="overlay" id="backup">
   <div class="modal">
-    <div class="modal-head"><h3>分享展示 & 持久化备份</h3><button class="close" data-close="backup">×</button></div>
+    <div class="modal-head"><h3>专题分享 · 备份与存储管理</h3><button class="close" data-close="backup">×</button></div>
+
     <div class="share-box">
-      <h4>1. 导出独立网页 (.html) 与隐私过滤</h4>
-      <p class="sub" style="margin:0">选<strong>个人可编辑版</strong>会完整保留全部单人与合照记录；选<strong>只读分享版</strong>会自动剔除所有「💞 双人合照」的图片与信息，仅展示小偶像单人拍立得。</p>
+      <h4>1. 专题分享册（只读展示网页）</h4>
+      <p class="sub" style="margin:0">在「全部拍立得 → ☑ 批量管理」勾选想分享的照片，即可打包成仅 2~3 MB 的轻量专题网页发给好友（微信可直接发送）；也会自动保护你的合照隐私。</p>
       <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:#4f624b;margin-top:8px;cursor:pointer">
-        <input type="checkbox" id="hideDuoOnShare" checked> 导出只读分享网页 / 生成分享链接时隐藏双人合照（推荐开启）
+        <input type="checkbox" id="hideDuoOnShare" checked> 分享时自动隐藏「💞 双人合照」（推荐开启）
       </label>
-      <div class="modal-actions" style="justify-content:flex-start;margin-top:10px">
-        <button class="primary" id="exportPersonalHtmlBtn">导出个人可编辑网页 (.html)</button>
-        <button class="secondary" id="exportShareHtmlBtn">导出只读分享网页 (.html)</button>
+      <div class="modal-actions" style="justify-content:flex-start;margin-top:10px;gap:7px">
+        <button type="button" class="primary" id="goPickShareBtn">☑ 去勾选照片做分享册</button>
+        <button type="button" class="secondary" id="exportShareHtmlBtn">导出全部单人分享册 (.html)</button>
+        <button type="button" class="secondary" id="exportPersonalHtmlBtn">导出个人完整迁移包 (.html)</button>
       </div>
     </div>
+
     <div class="share-box">
-      <h4>2. 生成网页分享链接（适合已部署到公网网址时）</h4>
-      <div class="modal-actions" style="justify-content:flex-start;margin-top:8px"><button class="secondary" id="makeShareUrlBtn">生成并复制分享链接</button></div>
-      <input class="share-url hidden" id="shareUrlInput" readonly>
-    </div>
-    <div class="share-box">
-      <h4>3. JSON 备份与跨版本无损恢复</h4>
-      <p class="sub" style="margin:0">只要在同一浏览器及同一文件路径/网址打开，关闭后数据不会清空；若更换了 HTML 文件，可先导出 JSON 备份再在新文件恢复。</p>
-      <div class="modal-actions" style="justify-content:flex-start;margin-top:10px">
-        <button type="button" class="secondary" id="exportBtn">导出 JSON 备份</button>
-        <label for="backupFile" class="secondary" id="importBtn" style="cursor:pointer;display:inline-flex;align-items:center">从备份恢复 (.json)</label>
+      <h4>2. 增量备份 · 分卷恢复与轻量化归档</h4>
+      <p class="sub" id="backupMetaInfo" style="margin:0">当前共 0 张拍立得 · 尚未备份（支持万张级分表懒加载）</p>
+      <div class="modal-actions" style="justify-content:flex-start;margin-top:10px;gap:7px">
+        <button type="button" class="primary" id="exportIncBtn">✨ 增量备份 (仅新增/修改)</button>
+        <button type="button" class="secondary" id="exportBtn">📦 全量/分卷备份</button>
+        <label for="backupFile" class="secondary" id="importBtn" style="cursor:pointer;display:inline-flex;align-items:center">📥 从备份恢复 (.json)</label>
         <input type="file" id="backupFile" accept=".json,application/json,text/plain" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
       </div>
+      <div id="chunkExportList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px"></div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #e1d9c8;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <div style="min-width:0">
+          <div style="font-size:12px;font-weight:600;color:var(--deep)" id="archiveInfo">🪶 轻量化归档：保留缩略图与全部文字，释放旧图原图空间</div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#737b6c;margin-top:3px;cursor:pointer">
+            <input type="checkbox" id="autoArchiveChk"> 启动时自动归档 1 年前未星标旧图
+          </label>
+        </div>
+        <button type="button" class="secondary" id="runArchiveBtn" style="padding:6px 12px;font-size:11px">一键归档旧图</button>
+      </div>
     </div>
-        <div class="share-box">
-      <h4>4. 本地隐私锁 & 数据安全</h4>
-      <p class="sub" style="margin:0">所有拍立得均保存在本地浏览器中，<strong>不会上传至任何服务器</strong>；上传时已自动清除照片 EXIF 定位与设备信息。可设置本地口令锁保护隐私：</p>
+
+    <div class="share-box">
+      <h4>3. 本地隐私锁 & 桌面 App</h4>
+      <p class="sub" style="margin:0">照片仅存当前设备本地，上传时已自动剥离 EXIF 定位与设备信息。在 iPhone Safari 点「分享 → 添加到主屏幕」即可作为「番茄妙妙屋」App 使用。</p>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
-        <input id="pinInput" type="password" inputmode="numeric" placeholder="输入 4~12 位解锁口令" style="flex:1;min-width:160px;border:1px solid #e1dacb;border-radius:10px;padding:8px 11px;font-size:12px;background:#fff">
-        <button class="primary" id="savePinBtn">开启 / 更新隐私锁</button>
-        <button class="danger hidden" id="clearPinBtn">关闭隐私锁</button>
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="输入 4~12 位隐私口令" style="flex:1;min-width:150px;border:1px solid #e1dacb;border-radius:10px;padding:8px 11px;font-size:12px;background:#fff">
+        <button type="button" class="primary" id="savePinBtn">开启 / 更新隐私锁</button>
+        <button type="button" class="danger hidden" id="clearPinBtn">关闭</button>
+        <button type="button" class="secondary" id="downloadSwBtn" title="GitHub 部署离线缓存脚本">下载 sw.js</button>
       </div>
     </div>
-        <div class="share-box">
-      <h4>5. iOS 桌面 App 与离线缓存文件 (sw.js)</h4>
-      <p class="sub" style="margin:0">把本网页重命名为 <code>index.html</code> 上传到免费 HTTPS 静态托管后，在 iPhone Safari 点「添加到主屏幕」即可安装为「番茄妙妙屋」App。如需完全断网离线打开，可一并下载 <code>sw.js</code> 放在同目录：</p>
-      <div class="modal-actions" style="justify-content:flex-start;margin-top:8px">
-        <button type="button" class="secondary" id="downloadSwBtn">下载离线缓存脚本 (sw.js)</button>
-      </div>
-    </div>
-    <p class="sub" id="backupStatus">本地保存：当前浏览器（纯离线本地存储，已自动剥离 EXIF）。</p>
+    <p class="sub" id="backupStatus">本地分表存储就绪：文字秒开，图片按需懒加载。</p>
   </div>
 </div>
 
@@ -965,11 +971,14 @@ button{cursor:pointer;border:0;background:none}
 <div class="toast" id="toast"></div>
 <script id="embedded-data" type="application/json">null</script>
 <script type="module">
-const DB='cheki-memory-garden', STORE='photos', LS_KEY='cheki-memory-garden-ls', HIST_KEY='cheki-memory-garden-history', THEME_KEY='cheki-idol-themes', PIN_KEY='cheki-privacy-pin-hash';
+const DB='cheki-memory-garden', STORE='photos', META_STORE='meta', IMG_STORE='images';
+const LS_KEY='cheki-memory-garden-ls', HIST_KEY='cheki-memory-garden-history', THEME_KEY='cheki-idol-themes', PIN_KEY='cheki-privacy-pin-hash';
+const LAST_BACKUP_KEY='cheki-last-backup-ts', AUTO_ARCHIVE_KEY='cheki-auto-archive';
 let db=null, useLS=false, photos=[], editingId=null, batchEntries=[], readOnlyMode=false;
-let binderPageIdx=0, blogGroup=null, blogIdol=null, favOnly=false, singleKind='solo', selectMode=false, selectedIds=new Set(), lastClickedIdx=-1, batchEditDrafts=[];
+let binderPageIdx=0, blogGroup=null, blogIdol=null, favOnly=false, singleKind='solo', selectMode=false, selectedIds=new Set(), lastClickedIdx=-1, batchEditDrafts=[], galleryLimit=40;
 let rankYear=String(new Date().getFullYear()), rankScope='year', selectedMonth=null, lastPosterUrl='';
 let fortuneDeck=[], lastFortuneIdx=-1, yiDeck=[], lastYi='', jiDeck=[], lastJi='', itemDeck=[], lastItem='';
+const imgCache=new Map();
 const $=id=>document.getElementById(id);
 let toastTimer=null;
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3000)};
@@ -1002,28 +1011,104 @@ function openDB(){
   return new Promise((resolve,reject)=>{
     if(typeof indexedDB==='undefined'){reject(new Error('No IDB'));return}
     try{
-      const req=indexedDB.open(DB,1);
-      req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE)){const s=d.createObjectStore(STORE,{keyPath:'id'});s.createIndex('date','date')}};
+      const req=indexedDB.open(DB,2);
+      req.onupgradeneeded=()=>{
+        const d=req.result;
+        if(!d.objectStoreNames.contains(META_STORE)){const ms=d.createObjectStore(META_STORE,{keyPath:'id'});ms.createIndex('date','date')}
+        if(!d.objectStoreNames.contains(IMG_STORE)){d.createObjectStore(IMG_STORE,{keyPath:'id'})}
+      };
       req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Blocked'));
     }catch(e){reject(e)}
   });
 }
-async function ensureStorage(){if(db||useLS)return;try{db=await openDB()}catch(e){useLS=true}}
-function tx(mode,fn){
+function txStore(storeName,mode,fn){
   return new Promise((resolve,reject)=>{
     if(!db){reject(new Error('DB not open'));return}
     try{
-      const t=db.transaction(STORE,mode),s=t.objectStore(STORE),r=fn(s);let res;
+      const t=db.transaction(storeName,mode),s=t.objectStore(storeName),r=fn(s);let res;
       if(r&&typeof r==='object'&&'onsuccess'in r){r.onsuccess=()=>{res=r.result};r.onerror=()=>reject(r.error)}
       t.oncomplete=()=>resolve(res);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);
     }catch(e){reject(e)}
   });
 }
+function stripMeta(p){
+  const {blob,thumb,...meta}=p;
+  return meta;
+}
+async function migrateLegacyStore(){
+  if(!db||!db.objectStoreNames.contains(STORE))return;
+  const legacyKeys=await txStore(STORE,'readonly',s=>s.getAllKeys?s.getAllKeys():s.getAll());
+  if(!legacyKeys||!legacyKeys.length)return;
+  if(typeof legacyKeys[0]==='object'){
+    for(const item of legacyKeys){
+      await txStore(META_STORE,'readwrite',s=>s.put(stripMeta(item)));
+      await txStore(IMG_STORE,'readwrite',s=>s.put({id:item.id,blob:item.blob||item.thumb||'',thumb:item.thumb||item.blob||''}));
+      await txStore(STORE,'readwrite',s=>s.delete(item.id));
+    }
+    return;
+  }
+  for(let i=0;i<legacyKeys.length;i++){
+    const k=legacyKeys[i];
+    const item=await txStore(STORE,'readonly',s=>s.get(k));
+    if(item&&item.id){
+      await txStore(META_STORE,'readwrite',s=>s.put(stripMeta(item)));
+      await txStore(IMG_STORE,'readwrite',s=>s.put({id:item.id,blob:item.blob||item.thumb||'',thumb:item.thumb||item.blob||''}));
+      await txStore(STORE,'readwrite',s=>s.delete(k));
+    }
+    if(i%15===14)await new Promise(r=>setTimeout(r,10));
+  }
+}
+async function ensureStorage(){
+  if(db||useLS)return;
+  try{db=await openDB();await migrateLegacyStore()}catch(e){useLS=true}
+}
 function lsRead(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'[]')}catch(e){return []}}
 function lsWrite(list){localStorage.setItem(LS_KEY,JSON.stringify(list))}
-async function all(){await ensureStorage();if(useLS)return lsRead();try{return (await tx('readonly',s=>s.getAll()))||[]}catch(e){useLS=true;return lsRead()}}
-async function put(p){await ensureStorage();if(useLS){const l=lsRead().filter(x=>x.id!==p.id);l.push(p);lsWrite(l);return}try{await tx('readwrite',s=>s.put(p))}catch(e){const l=lsRead().filter(x=>x.id!==p.id);l.push(p);lsWrite(l);useLS=true}}
-async function del(id){await ensureStorage();if(useLS){lsWrite(lsRead().filter(x=>x.id!==id));return}try{await tx('readwrite',s=>s.delete(id))}catch(e){lsWrite(lsRead().filter(x=>x.id!==id));useLS=true}}
+async function all(){
+  await ensureStorage();
+  if(useLS)return lsRead().map(stripMeta);
+  try{return (await txStore(META_STORE,'readonly',s=>s.getAll()))||[]}catch(e){useLS=true;return lsRead().map(stripMeta)}
+}
+async function put(p){
+  await ensureStorage();
+  const hasImg=('blob' in p)||('thumb' in p);
+  const meta=stripMeta(p);
+  if(useLS){
+    const l=lsRead();const old=l.find(x=>x.id===p.id)||{};
+    const merged=hasImg?{...old,...p}:{...old,...meta};
+    lsWrite([...l.filter(x=>x.id!==p.id),merged]);return;
+  }
+  try{
+    await txStore(META_STORE,'readwrite',s=>s.put(meta));
+    if(hasImg){
+      const imgRec={id:p.id,blob:p.blob||'',thumb:p.thumb||p.blob||''};
+      await txStore(IMG_STORE,'readwrite',s=>s.put(imgRec));
+      imgCache.set(p.id,imgRec);if(imgCache.size>120){const fk=imgCache.keys().next().value;imgCache.delete(fk)}
+    }
+  }catch(e){
+    const l=lsRead().filter(x=>x.id!==p.id);l.push(p);lsWrite(l);useLS=true;
+  }
+}
+async function del(id){
+  await ensureStorage();
+  imgCache.delete(id);
+  if(useLS){lsWrite(lsRead().filter(x=>x.id!==id));return}
+  try{
+    await txStore(META_STORE,'readwrite',s=>s.delete(id));
+    await txStore(IMG_STORE,'readwrite',s=>s.delete(id));
+  }catch(e){lsWrite(lsRead().filter(x=>x.id!==id));useLS=true}
+}
+async function getImgData(id){
+  const local=photos.find(x=>x.id===id);
+  if(readOnlyMode&&local&&(local.thumb||local.blob))return {id,blob:local.blob||local.thumb,thumb:local.thumb||local.blob};
+  if(imgCache.has(id))return imgCache.get(id);
+  await ensureStorage();
+  let rec=null;
+  if(useLS){const x=lsRead().find(r=>r.id===id);if(x)rec={id,blob:x.blob||x.thumb||'',thumb:x.thumb||x.blob||''}}
+  else{try{rec=await txStore(IMG_STORE,'readonly',s=>s.get(id))}catch(e){}}
+  if(rec){imgCache.set(id,rec);if(imgCache.size>120){const fk=imgCache.keys().next().value;imgCache.delete(fk)}}
+  return rec||{id,blob:'',thumb:''};
+}
 
 function dataUrl(val){
   if(!val)return Promise.resolve('');
@@ -1036,7 +1121,7 @@ function isImageFile(f){
   if(!f.type||f.type==='application/octet-stream')return !f.name||/\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(f.name);
   return false;
 }
-async function processImage(file,maxSize=1100,quality=0.82){
+async function processImage(file,maxSize=960,quality=0.78){
   const raw=await dataUrl(file);
   return new Promise((resolve,reject)=>{
     const im=new Image();
@@ -1046,10 +1131,14 @@ async function processImage(file,maxSize=1100,quality=0.82){
         const c1=document.createElement('canvas'),sc=Math.min(1,maxSize/w,maxSize/h);
         c1.width=Math.max(1,Math.round(w*sc));c1.height=Math.max(1,Math.round(h*sc));
         c1.getContext('2d').drawImage(im,0,0,c1.width,c1.height);
-        const c2=document.createElement('canvas'),scT=Math.min(1,440/w,440/h);
+        const b1=c1.toDataURL('image/jpeg',quality);
+        c1.width=0;c1.height=0;
+        const c2=document.createElement('canvas'),scT=Math.min(1,360/w,360/h);
         c2.width=Math.max(1,Math.round(w*scT));c2.height=Math.max(1,Math.round(h*scT));
         c2.getContext('2d').drawImage(im,0,0,c2.width,c2.height);
-        resolve({blob:c1.toDataURL('image/jpeg',quality),thumb:c2.toDataURL('image/jpeg',0.78)});
+        const b2=c2.toDataURL('image/jpeg',0.74);
+        c2.width=0;c2.height=0;im.src='';
+        resolve({blob:b1,thumb:b2});
       }catch(err){resolve({blob:raw,thumb:raw})}
     };
     im.onerror=()=>{if(raw&&raw.startsWith('data:image/'))resolve({blob:raw,thumb:raw});else reject(new Error('无法读取图片格式'))};
@@ -1060,6 +1149,21 @@ function setImgSrc(imgEl,val){
   if(!val)return;
   if(typeof val==='string')imgEl.src=val;
   else{const u=URL.createObjectURL(val);imgEl.src=u;imgEl.onload=()=>setTimeout(()=>URL.revokeObjectURL(u),1000)}
+}
+const lazyIO=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>{
+  entries.forEach(ent=>{
+    if(!ent.isIntersecting)return;
+    const el=ent.target;lazyIO.unobserve(el);
+    const pid=el.dataset.pid;if(!pid)return;
+    getImgData(pid).then(rec=>{const src=rec.thumb||rec.blob;if(src)setImgSrc(el,src)});
+  });
+},{rootMargin:'260px'}):null;
+function setLazyImg(imgEl,p,preferFull=false){
+  if(!p)return;
+  if(readOnlyMode&&(p.thumb||p.blob)){setImgSrc(imgEl,preferFull?(p.blob||p.thumb):(p.thumb||p.blob));return}
+  imgEl.dataset.pid=p.id;
+  if(lazyIO)lazyIO.observe(imgEl);
+  else getImgData(p.id).then(rec=>{const src=preferFull?(rec.blob||rec.thumb):(rec.thumb||rec.blob);if(src)setImgSrc(imgEl,src)});
 }
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
@@ -1197,8 +1301,9 @@ function renderTickets(){
   for(const [k,items] of [...map.entries()].slice(0,12)){
     const [d,ev]=k.split('||');
     const stub=document.createElement('div');stub.className='ticket-stub';
-    const pics=items.slice(0,4).map(x=>`<img src="${typeof (x.thumb||x.blob)==='string'?(x.thumb||x.blob):''}">`).join('');
+    const pics=items.slice(0,4).map(x=>`<img data-pid="${esc(x.id)}">`).join('');
     stub.innerHTML=`<div class="ticket-date">🎟️ ${esc(d)} · ${items.length} 张</div><div class="ticket-title">${esc(ev)}</div><div class="ticket-mini-pics">${pics}</div>`;
+    stub.querySelectorAll('img[data-pid]').forEach(im=>{const pid=im.dataset.pid;const item=items.find(x=>x.id===pid);if(item)setLazyImg(im,item)});
     stub.onclick=()=>{$('search').value=ev!=='日常记录'?ev:d;renderGallery();$('photoGrid').scrollIntoView({behavior:'smooth'})};
     row.append(stub);
   }
@@ -1235,12 +1340,20 @@ function renderGallery(){
   const list=getFilteredGalleryList();
   const grid=$('photoGrid');
   if(!list.length){
+    $('loadMoreBtn')?.classList.add('hidden');
     grid.innerHTML=`<div class="empty"><div class="flower">🌷</div><strong>${photos.length?'没有找到符合条件的拍立得':'花园还在等待第一张 Cheki'}</strong><br>${readOnlyMode||photos.length?'':'<button class="primary" id="emptyAddBtn" style="margin-top:10px">＋ 打开胶片分拣台上传</button>'}</div>`;
     if($('emptyAddBtn'))$('emptyAddBtn').onclick=()=>openEditor();
     return;
   }
+  const shown=list.slice(0,galleryLimit);
+  const lmBtn=$('loadMoreBtn');
+  if(lmBtn){
+    const rem=list.length-shown.length;
+    lmBtn.classList.toggle('hidden',rem<=0);
+    if(rem>0)lmBtn.textContent=`加载更多拍立得（还有 ${rem} 张）`;
+  }
   grid.innerHTML='';
-  list.forEach((p,idx)=>{
+  shown.forEach((p,idx)=>{
     const card=document.createElement('article');
     card.className='photo-card'+(selectMode?' selectable':'')+(selectMode&&selectedIds.has(p.id)?' selected':'');
     if(selectMode){
@@ -1249,7 +1362,7 @@ function renderGallery(){
       const db=document.createElement('span');db.className='duo-badge';db.textContent='💞 合照';card.append(db);
     }
     if(p.fav){const st=document.createElement('span');st.className='fav-star-badge';st.textContent='★';card.append(st)}
-    const img=document.createElement('img');setImgSrc(img,p.thumb||p.blob);
+    const img=document.createElement('img');setLazyImg(img,p);
     const n=document.createElement('div');n.className='name';n.textContent=p.idol||'未命名';
     const m=document.createElement('div');m.className='meta';m.textContent=[p.group,p.date].filter(Boolean).join(' · ')||'点击查看';
     card.append(img,n,m);
@@ -1303,7 +1416,7 @@ function renderBatchEditList(){
   const i2g=getIdolToGroupMap();
   batchEditDrafts.forEach((d,idx)=>{
     const row=document.createElement('div');row.className='be-item';
-    const im=document.createElement('img');setImgSrc(im,d.thumb||d.blob);
+    const im=document.createElement('img');setLazyImg(im,d);
     const body=document.createElement('div');body.style.minWidth='0';
 
     const g1=document.createElement('div');g1.className='be-item-grid';
@@ -1438,7 +1551,7 @@ function spinDailyGacha(){
     if(p){
       const top=document.createElement('div');top.className='fortune-top';
       const pol=document.createElement('div');pol.className='gacha-polaroid';
-      const im=document.createElement('img');setImgSrc(im,p.thumb||p.blob);pol.append(im);
+      const im=document.createElement('img');setLazyImg(im,p);pol.append(im);
       pol.onclick=()=>openViewer(p);
       const info=document.createElement('div');info.style.minWidth='0';
       info.innerHTML=`<div style="font-family:var(--serif);font-weight:700;font-size:15px;color:var(--deep)">♡ ${esc(p.idol||'今日幸运拍立得')}</div><div class="sub" style="font-size:11px;margin-top:2px">${esc([p.group,p.event,p.date].filter(Boolean).join(' · ')||'点击拍立得看背面')}</div>`;
@@ -1493,7 +1606,7 @@ function renderBinder(){
     const slot=document.createElement('div');slot.className='pocket-slot';
     if(p.kind==='duo'&&!readOnlyMode){const db=document.createElement('span');db.className='duo-badge';db.textContent='💞 合照';slot.append(db)}
     if(p.fav){const st=document.createElement('span');st.className='fav-star-badge';st.textContent='★';slot.append(st)}
-    const im=document.createElement('img');setImgSrc(im,p.thumb||p.blob);
+    const im=document.createElement('img');setLazyImg(im,p);
     const cap=document.createElement('div');cap.className='pocket-cap';cap.textContent=p.idol||'未命名';
     const sub=document.createElement('div');sub.className='pocket-sub';sub.textContent=[p.date,p.event].filter(Boolean).join(' · ')||'点击翻看背面';
     slot.append(im,cap,sub);slot.onclick=()=>openViewer(p);page.append(slot);
@@ -1570,7 +1683,7 @@ function renderIdolBlog(){
   const banner=document.createElement('div');banner.className='blog-banner';
   const left=document.createElement('div');left.className='blog-banner-left';
   const av=document.createElement('div');av.className='blog-sticker';
-  if(idolPhotos[0]){const im=document.createElement('img');setImgSrc(im,idolPhotos[0].thumb||idolPhotos[0].blob);av.append(im)}else av.textContent='🌸';
+  if(idolPhotos[0]){const im=document.createElement('img');setLazyImg(im,idolPhotos[0]);av.append(im)}else av.textContent='🌸';
   const txt=document.createElement('div');
   txt.innerHTML=`<h4>♡ ${esc(blogIdol)} 的拍立得手账</h4><small>${esc(blogGroup)} · 共 ${idolPhotos.length} 张珍藏 · ${esc(span)}</small>`;
   left.append(av,txt);
@@ -1588,7 +1701,7 @@ function renderIdolBlog(){
   for(const p of idolPhotos){
     const post=document.createElement('article');post.className='blog-post';
     const pol=document.createElement('div');pol.className='blog-polaroid';
-    const im=document.createElement('img');setImgSrc(im,p.thumb||p.blob);pol.append(im);
+    const im=document.createElement('img');setLazyImg(im,p);pol.append(im);
     const body=document.createElement('div');
     body.innerHTML=`<div class="blog-post-meta"><span class="blog-pill">📅 ${esc(p.date||'未注明日期')}</span>${p.event?`<span class="blog-pill accent">🎤 ${esc(p.event)}</span>`:''}</div><h5 class="blog-post-title">${esc(p.event||blogIdol+' 的记忆')}</h5>`;
     if(p.note){const n=document.createElement('p');n.className='blog-post-note';n.textContent=p.note;body.append(n)}
@@ -1663,7 +1776,7 @@ function renderTop9(){
     card.className='top9-card'+(i<3?' rank-'+(i+1):'');
     const badgeTxt=i===0?'👑 NO.1':i===1?'🥈 NO.2':i===2?'🥉 NO.3':`NO.${i+1}`;
     const wrap=document.createElement('div');wrap.className='top9-img-wrap';
-    const im=document.createElement('img');setImgSrc(im,item.cover);wrap.append(im);
+    const im=document.createElement('img');setLazyImg(im,item.items[0]);wrap.append(im);
     card.innerHTML=`<span class="top9-badge">${badgeTxt}</span><span class="top9-count">${item.count} 张</span>`;
     card.append(wrap);
     const foot=document.createElement('div');
@@ -1691,7 +1804,7 @@ function renderIdolLeaderboard(){
     const barW=Math.max(8,Math.round((s.count/maxCnt)*100));
     const row=document.createElement('div');row.className='lb-row'+(idx<3?' top3':'');
     const num=document.createElement('div');num.className='lb-num';num.textContent=idx===0?'👑':idx===1?'🥈':idx===2?'🥉':`#${idx+1}`;
-    const av=document.createElement('img');av.className='lb-av';setImgSrc(av,s.cover);
+    const av=document.createElement('img');av.className='lb-av';setLazyImg(av,s.items[0]);
     const mid=document.createElement('div');mid.className='lb-mid';
     mid.innerHTML=`<div class="lb-title"><i class="top9-dot" style="background:${th.c}"></i><span>${esc(s.name)}</span></div><div class="lb-sub">${esc(s.group)}${s.latestDate?' · 最近 '+esc(s.latestDate):''}</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:${barW}%;background:${th.c}"></div></div>`;
     const val=document.createElement('div');val.className='lb-val';val.innerHTML=`${s.count} 张<small>${pct}%</small>`;
@@ -1761,7 +1874,7 @@ async function generateTop9Poster(){
       ctx.fillText(`第 ${i+1} 席 ✿`,x+cw/2,y+ch/2);continue;
     }
     const ix=x+14,iy=y+14,iw=cw-28,ih=238;
-    const im=await loadIm(item.cover);
+    const imgRec=await getImgData(item.items[0].id);const im=await loadIm(imgRec.thumb||imgRec.blob);
     if(im){
       ctx.save();ctx.beginPath();ctx.roundRect(ix,iy,iw,ih,12);ctx.clip();
       const sc=Math.max(iw/im.width,ih/im.height),dw=im.width*sc,dh=im.height*sc;
@@ -1861,6 +1974,7 @@ $('photoFile').onchange=()=>{
   const idolToGroup={};
   photos.forEach(p=>{if(p.idol&&p.group)idolToGroup[p.idol.trim()]=p.group.trim()});
 
+  if(files.length>80)toast(`已选 ${files.length} 张；手机端建议每次 50~80 张分批上传更稳定`);
   batchEntries=files.map(f=>({file:f,preview:URL.createObjectURL(f),group:'',idol:'',note:'',kind:'solo'}));
   $('batchTopBar').classList.remove('hidden');
   const listEl=$('batchList');listEl.innerHTML='';listEl.classList.remove('hidden');
@@ -1911,11 +2025,13 @@ $('savePhoto').onclick=async()=>{
       await put(updated);saveHistoryEntry(updated);toast('已更新这张 Cheki');
     }else{
       if(!batchEntries.length){toast('请先选择拍立得图片');return}
+      let bi=0;
       for(const entry of batchEntries){
         const proc=await processImage(entry.file);
         const rec={id:uuid(),...common,kind:entry.kind||'solo',group:entry.group.trim(),idol:entry.idol.trim(),note:entry.note.trim(),blob:proc.blob,thumb:proc.thumb,createdAt:Date.now(),updatedAt:Date.now()};
         await put(rec);saveHistoryEntry(rec);
         URL.revokeObjectURL(entry.preview);
+        if(++bi%5===0)await new Promise(r=>setTimeout(r,15));
       }
       toast(`成功收藏 ${batchEntries.length} 张 Cheki ✿`);
     }
@@ -1951,7 +2067,7 @@ $('deletePhoto').onclick=async()=>{
 function openViewer(p){
   $('viewerFlipper').classList.remove('flipped');
   $('viewerTitle').textContent=p.idol||'Cheki 回忆';
-  setImgSrc($('viewerImg'),p.blob||p.thumb);
+  $('viewerImg').removeAttribute('src');getImgData(p.id).then(rec=>setImgSrc($('viewerImg'),rec.blob||rec.thumb));
   $('viewerFrontCap').textContent=[p.date,p.event].filter(Boolean).join(' · ')||(p.idol||'Cheki');
   $('viewerBackName').textContent=p.idol||'未命名成员';
   $('viewerSub').textContent=[p.group,p.event,p.date].filter(Boolean).join(' · ')||'未填写拍摄信息';
@@ -1978,58 +2094,184 @@ $('viewerFlipper').onclick=()=>$('viewerFlipper').classList.toggle('flipped');
 $('viewerFlipBtn').onclick=()=>$('viewerFlipper').classList.toggle('flipped');
 
 function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
-async function exportHtmlPackage(mode){
+async function shrinkForShare(src){
+  if(!src)return '';
+  return new Promise(res=>{
+    const im=new Image();
+    im.onload=()=>{
+      const c=document.createElement('canvas'),sc=Math.min(1,720/(im.width||720),720/(im.height||720));
+      c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      const out=c.toDataURL('image/jpeg',0.74);c.width=0;c.height=0;im.src='';res(out);
+    };
+    im.onerror=()=>res(src);im.src=src;
+  });
+}
+
+async function exportHtmlPackage(mode,customRows=null,filePrefix=null){
   try{
-    let rows=readOnlyMode?photos:await all();
+    let rows=customRows||photos;
     const hideDuo=$('hideDuoOnShare')?.checked!==false;
     if(mode==='showcase'&&hideDuo)rows=rows.filter(p=>p.kind!=='duo');
-    if(!rows.length){toast(mode==='showcase'?'没有可分享的小偶像单人拍立得':'请先上传拍立得再导出');return}
-    const out=[];for(const p of rows)out.push({...p,blob:await dataUrl(p.blob),thumb:await dataUrl(p.thumb)});
+    if(!rows.length){toast(mode==='showcase'?'所选或当前没有可展示的小偶像单人拍立得':'请先上传拍立得再导出');return}
+    toast(`正在打包 ${rows.length} 张拍立得，请稍候…`);
+    const out=[];
+    for(let i=0;i<rows.length;i++){
+      const p=rows[i];
+      const rec=await getImgData(p.id);
+      let b=await dataUrl(rec.blob||rec.thumb), t=await dataUrl(rec.thumb||rec.blob);
+      if(mode==='showcase'){b=await shrinkForShare(b||t);t=t||b}
+      out.push({...stripMeta(p),blob:b,thumb:t});
+      if(i%10===9)await new Promise(r=>setTimeout(r,12));
+    }
     const clone=document.documentElement.cloneNode(true);
     clone.querySelectorAll('.overlay').forEach(el=>el.classList.remove('show'));
     const tEl=clone.querySelector('#toast');if(tEl)tEl.classList.remove('show');
     const fabW=clone.querySelector('#heartFabWrap');if(fabW)fabW.classList.remove('open');
     const pinEl=clone.querySelector('#pinInput');if(pinEl)pinEl.value='';
-    const suEl=clone.querySelector('#shareUrlInput');if(suEl){suEl.value='';suEl.classList.add('hidden')}
     const emb=clone.querySelector('#embedded-data');
     emb.textContent=JSON.stringify({mode,hideDuo:mode==='showcase'?hideDuo:false,exportedAt:new Date().toISOString(),photos:out}).replace(/<\//g,'<\\/');
     const blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});
-    download(blob,(mode==='personal'?'cheki-garden-personal-':'cheki-garden-share-')+new Date().toISOString().slice(0,10)+'.html');
-    toast('已生成下载 ✿');
+    const prefix=filePrefix||(mode==='personal'?'cheki-garden-personal-':'tomato-share-booklet-');
+    download(blob,prefix+new Date().toISOString().slice(0,10)+'.html');
+    toast(`已生成分享网页（共 ${out.length} 张）✿`);
   }catch(e){toast('导出失败：'+(e.message||e))}
 }
 $('exportPersonalHtmlBtn').onclick=()=>exportHtmlPackage('personal');
 $('exportShareHtmlBtn').onclick=()=>exportHtmlPackage('showcase');
-$('makeShareUrlBtn').onclick=async()=>{
-  try{
-    let rows=(readOnlyMode?photos:await all());
-    const hideDuo=$('hideDuoOnShare')?.checked!==false;
-    if(hideDuo)rows=rows.filter(p=>p.kind!=='duo');
-    rows=rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    if(!rows.length){toast(hideDuo?'没有可分享的小偶像单人拍立得':'请先上传拍立得');return}
-    const packed=[];let len=0;
-    for(const p of rows.slice(0,8)){
-      const src=await dataUrl(p.thumb||p.blob);
-      const mini=await new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),sc=Math.min(1,240/(im.width||240),240/(im.height||240));c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.62))};im.onerror=()=>res(src);im.src=src});
-      const e={id:p.id,idol:p.idol,group:p.group,date:p.date,event:p.event,tags:p.tags,note:p.note,kind:p.kind||'solo',fav:!!p.fav,thumb:mini,blob:mini,createdAt:p.createdAt};
-      const pl=JSON.stringify(e).length;if(len+pl>26000&&packed.length)break;packed.push(e);len+=pl;
-    }
-    const bytes=new TextEncoder().encode(JSON.stringify({hideDuo,photos:packed}));let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));
-    const url=location.href.split('#')[0]+'#share='+encodeURIComponent(btoa(bin));
-    $('shareUrlInput').value=url;$('shareUrlInput').classList.remove('hidden');$('shareUrlInput').select();
-    try{await navigator.clipboard.writeText(url);toast(`已复制分享链接（含 ${packed.length} 张）`)}catch(e){toast(`链接已生成（含 ${packed.length} 张），请手动复制`)}
-  }catch(e){toast('生成失败：'+(e.message||e))}
+$('goPickShareBtn').onclick=()=>{
+  $('backup').classList.remove('show');
+  switchView('home');
+  selectMode=true;selectedIds.clear();renderGallery();
+  $('photoGrid').scrollIntoView({behavior:'smooth'});
+  toast('请勾选想分享的拍立得，再点「🎀 导出专题分享册」✿');
 };
+$('selShareBtn').onclick=async()=>{
+  const targets=photos.filter(p=>selectedIds.has(p.id));
+  if(!targets.length){toast('请先勾选至少 1 张拍立得');return}
+  await exportHtmlPackage('showcase',targets,'tomato-topic-album-');
+};
+
+async function exportJsonChunk(sliceRows,label){
+  const parts=[`{"format":"cheki-memory-garden-backup","version":2,"exportedAt":"${new Date().toISOString()}","photos":[`];
+  for(let i=0;i<sliceRows.length;i++){
+    const p=sliceRows[i];
+    const rec=await getImgData(p.id);
+    const obj={...stripMeta(p),blob:await dataUrl(rec.blob),thumb:await dataUrl(rec.thumb)};
+    if(i>0)parts.push(',');
+    parts.push(JSON.stringify(obj));
+    if(i%15===14)await new Promise(r=>setTimeout(r,10));
+  }
+  parts.push(']}');
+  const blob=new Blob(parts,{type:'application/json;charset=utf-8'});
+  const dt=new Date().toISOString().slice(0,10);
+  download(blob,`cheki-backup-${dt}${label?'-'+label:''}.json`);
+}
+
+function getArchivableItems(){
+  const cutoff=Date.now()-365*86400*1000;
+  return photos.filter(p=>{
+    if(p.fav||p.archived)return false;
+    const t=p.date?new Date(p.date).getTime():(p.createdAt||Date.now());
+    return !isNaN(t)&&t<cutoff;
+  });
+}
+
+async function runLightweightArchive(silent=false){
+  const targets=getArchivableItems();
+  if(!targets.length){if(!silent)toast('暂无需要归档的 1 年前未星标旧图 ✿');return 0}
+  let count=0;
+  for(const p of targets){
+    const rec=await getImgData(p.id);
+    const thumb=rec.thumb||rec.blob;
+    if(thumb){
+      await put({...p,archived:true,blob:thumb,thumb,updatedAt:Date.now()});
+      count++;
+    }
+    if(count%15===14)await new Promise(r=>setTimeout(r,10));
+  }
+  if(!silent){await refresh();updateBackupModalInfo();toast(`已轻量化归档 ${count} 张旧图，释放大量空间 ✿`)}
+  return count;
+}
+
+function updateBackupModalInfo(){
+  const lastTs=Number(localStorage.getItem(LAST_BACKUP_KEY)||0);
+  const incCount=photos.filter(p=>(p.updatedAt||p.createdAt||0)>lastTs).length;
+  const lastStr=lastTs?new Date(lastTs).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'尚未备份';
+  const info=$('backupMetaInfo');
+  if(info)info.textContent=`当前共 ${photos.length} 张拍立得 · 上次备份：${lastStr} · 待增量备份：${incCount} 张`;
+  const incBtn=$('exportIncBtn');
+  if(incBtn)incBtn.textContent=`✨ 增量备份 (新增/修改 ${incCount} 张)`;
+  const archCnt=getArchivableItems().length;
+  const archEl=$('archiveInfo');
+  if(archEl)archEl.textContent=archCnt?`🪶 发现 ${archCnt} 张 1 年前未星标旧图可轻量化归档（保留缩略图与文字）`:'🪶 轻量化归档：所有旧图均已保持最省空间状态';
+  const chk=$('autoArchiveChk');
+  if(chk)chk.checked=localStorage.getItem(AUTO_ARCHIVE_KEY)==='1';
+}
+
+function renderChunkExportButtons(targetRows=null,labelPrefix=''){
+  const box=$('chunkExportList');if(!box)return;box.innerHTML='';
+  const rows=targetRows||photos, total=rows.length, chunkSize=80;
+  if(total<=chunkSize)return;
+  const numChunks=Math.ceil(total/chunkSize);
+  const tip=document.createElement('div');tip.className='sub';tip.style.cssText='width:100%;font-size:11px;color:#62755d';
+  tip.textContent=`共 ${total} 张，已拆分为 ${numChunks} 卷（每卷 80 张，点按依次下载防手机闪退）：`;
+  box.append(tip);
+  for(let c=0;c<numChunks;c++){
+    const start=c*chunkSize, end=Math.min(total,(c+1)*chunkSize);
+    const btn=document.createElement('button');btn.type='button';btn.className='chip';
+    btn.textContent=`📦 第 ${c+1} 卷 (${start+1}~${end}张)`;
+    btn.onclick=async()=>{
+      btn.disabled=true;btn.textContent='打包中…';
+      try{
+        const slice=rows.slice(start,end);
+        await exportJsonChunk(slice,`${labelPrefix}part${c+1}of${numChunks}`);
+        btn.classList.add('active');btn.textContent=`✓ 第 ${c+1} 卷已下载`;
+        localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()));
+        updateBackupModalInfo();
+        $('backupStatus').textContent=`已导出第 ${c+1}/${numChunks} 卷（${slice.length} 张）。`;
+      }catch(e){toast('导出失败：'+(e.message||e));btn.textContent=`📦 第 ${c+1} 卷 (${start+1}~${end}张)`}
+      finally{btn.disabled=false}
+    };
+    box.append(btn);
+  }
+}
+
+$('exportIncBtn').onclick=async()=>{
+  try{
+    const lastTs=Number(localStorage.getItem(LAST_BACKUP_KEY)||0);
+    const inc=photos.filter(p=>(p.updatedAt||p.createdAt||0)>lastTs);
+    if(!inc.length){toast('自上次备份以来暂无新增或修改的拍立得 ✿');return}
+    if(inc.length>80){
+      renderChunkExportButtons(inc,'inc-');
+      toast(`本次新增/修改 ${inc.length} 张，请点下方分卷按钮依次导出 ✿`);return;
+    }
+    await exportJsonChunk(inc,'inc');
+    localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()));
+    updateBackupModalInfo();
+    $('backupStatus').textContent=`已导出增量备份（${inc.length} 张）。`;
+    toast(`已导出增量备份（共 ${inc.length} 张）✿`);
+  }catch(e){toast('增量备份失败：'+(e.message||e))}
+};
+
 $('exportBtn').onclick=async()=>{
   try{
-    const rows=readOnlyMode?photos:await all(),out=[];
-    if(!rows.length){toast('还没有可备份的拍立得');return}
-    for(const p of rows)out.push({...p,blob:await dataUrl(p.blob),thumb:await dataUrl(p.thumb)});
-    download(new Blob([JSON.stringify({format:'cheki-memory-garden-backup',version:1,exportedAt:new Date().toISOString(),photos:out})],{type:'application/json;charset=utf-8'}),'cheki-backup-'+new Date().toISOString().slice(0,10)+'.json');
-    $('backupStatus').textContent=`已导出完整 JSON 备份（共 ${out.length} 张）。`;
-    toast(`已导出完整 JSON 备份（共 ${out.length} 张）✿`);
+    if(!photos.length){toast('还没有可备份的拍立得');return}
+    if(photos.length>80){
+      renderChunkExportButtons(photos,'');
+      toast(`当前共 ${photos.length} 张，请用下方分卷按钮依次导出以防手机闪退 ✿`);return;
+    }
+    await exportJsonChunk(photos,'');
+    localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()));
+    updateBackupModalInfo();
+    $('backupStatus').textContent=`已导出完整 JSON 备份（共 ${photos.length} 张）。`;
+    toast(`已导出完整 JSON 备份（共 ${photos.length} 张）✿`);
   }catch(e){toast('导出备份失败：'+(e.message||e))}
 };
+
+$('runArchiveBtn').onclick=()=>runLightweightArchive(false);
+$('autoArchiveChk').onchange=()=>{localStorage.setItem(AUTO_ARCHIVE_KEY,$('autoArchiveChk').checked?'1':'0');toast($('autoArchiveChk').checked?'已开启自动轻量化归档 ✿':'已关闭自动归档')};
+
 function readFileAsText(file){
   if(file.text)return file.text();
   return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result||''));r.onerror=()=>rej(r.error||new Error('读取文件失败'));r.readAsText(file,'utf-8')});
@@ -2059,8 +2301,9 @@ $('backupFile').onchange=async()=>{
         updatedAt:item.updatedAt||Date.now()
       };
       await put(rec);saveHistoryEntry(rec);okCount++;
+      if(okCount%15===0)await new Promise(r=>setTimeout(r,10));
     }
-    await refresh();
+    await refresh();updateBackupModalInfo();
     if(st)st.textContent=`成功恢复 ${okCount} 张拍立得（已合并至当前收藏）。`;
     toast(`已恢复 ${okCount} 张拍立得 ✿`);
   }catch(e){
@@ -2077,8 +2320,8 @@ $('saveSharedToMine').onclick=async()=>{
 
 $('addBtn').onclick=()=>openEditor();
 $('quickUpload').onclick=()=>openEditor();
-$('backupBtn').onclick=()=>$('backup').classList.add('show');
-$('search').oninput=renderGallery;$('sort').onchange=renderGallery;
+$('backupBtn').onclick=()=>{updateBackupModalInfo();renderChunkExportButtons();$('backup').classList.add('show')};
+$('search').oninput=()=>{galleryLimit=40;renderGallery()};$('sort').onchange=()=>{galleryLimit=40;renderGallery()};$('loadMoreBtn').onclick=()=>{galleryLimit+=40;renderGallery()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$ (b.dataset.close).classList.remove('show'));
 document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')}));
 
@@ -2207,10 +2450,10 @@ $('dismissIosTip')?.addEventListener('click',()=>{
   try{localStorage.setItem(IOS_TIP_KEY,'1')}catch(e){}
 });
 
-const SW_CODE=`const CACHE='tomato-cheki-v1';
+const SW_CODE=`const CACHE='tomato-cheki-v2';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html']).catch(()=>{})));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});return res}).catch(()=>caches.match('./'))))});`;
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});return res}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./'))))});`;
 
 $('downloadSwBtn')?.addEventListener('click',()=>{
   download(new Blob([SW_CODE],{type:'application/javascript;charset=utf-8'}),'sw.js');
