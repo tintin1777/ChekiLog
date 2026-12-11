@@ -929,15 +929,20 @@ button{cursor:pointer;border:0;background:none}
     </div>
 
     <div class="share-box">
-      <h4>2. 增量备份 · 分卷恢复与轻量化归档</h4>
+      <h4>2. 智能 .zip 备份（500 张 / 120 MB 双保险分卷）</h4>
       <p class="sub" id="backupMetaInfo" style="margin:0">当前共 0 张拍立得 · 尚未备份（支持万张级分表懒加载）</p>
-      <div class="modal-actions" style="justify-content:flex-start;margin-top:10px;gap:7px">
-        <button type="button" class="primary" id="exportIncBtn">✨ 增量备份 (仅新增/修改)</button>
-        <button type="button" class="secondary" id="exportBtn">📦 全量/分卷备份</button>
-        <label for="backupFile" class="secondary" id="importBtn" style="cursor:pointer;display:inline-flex;align-items:center">📥 从备份恢复 (.json)</label>
-        <input type="file" id="backupFile" accept=".json,application/json,text/plain" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+      <div class="modal-actions" style="justify-content:flex-start;margin-top:10px;gap:7px;flex-wrap:wrap">
+        <button type="button" class="primary" id="exportIncBtn">✨ 增量备份 (.zip)</button>
+        <select class="filter" id="backupYearSelect" style="height:32px;font-size:12px"><option value="all">全部年份</option></select>
+        <button type="button" class="secondary" id="exportBtn">📦 全量备份 (.zip)</button>
+        <label for="backupFile" class="secondary" id="importBtn" style="cursor:pointer;display:inline-flex;align-items:center">📥 多选恢复 (.zip / .json)</label>
+        <input type="file" id="backupFile" accept=".zip,.json,application/zip,application/json,text/plain" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
       </div>
-      <div id="chunkExportList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px"></div>
+      <div id="zipStepperBox" style="display:none;margin-top:10px;padding:8px 12px;border-radius:10px;background:#faf6ee;border:1px solid #e5dcc9;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <span id="zipStepperInfo" style="font-size:12px;font-weight:700;color:#4f664b"></span>
+        <button type="button" class="primary" id="zipStepNextBtn" style="padding:5px 12px;font-size:12px">⬇ 下载第 1 卷</button>
+      </div>
+      <div id="chunkExportList" style="display:none"></div>
       <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #e1d9c8;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
         <div style="min-width:0">
           <div style="font-size:12px;font-weight:600;color:var(--deep)" id="archiveInfo">🪶 轻量化归档：保留缩略图与全部文字，释放旧图原图空间</div>
@@ -2321,63 +2326,163 @@ function updateBackupModalInfo(){
   if(chk)chk.checked=localStorage.getItem(AUTO_ARCHIVE_KEY)==='1';
 }
 
-function renderChunkExportButtons(targetRows=null,labelPrefix=''){
-  const box=$('chunkExportList');if(!box)return;box.innerHTML='';
-  const rows=targetRows||photos, total=rows.length, chunkSize=80;
-  if(total<=chunkSize)return;
-  const numChunks=Math.ceil(total/chunkSize);
-  const tip=document.createElement('div');tip.className='sub';tip.style.cssText='width:100%;font-size:11px;color:#62755d';
-  tip.textContent=`共 ${total} 张，已拆分为 ${numChunks} 卷（每卷 80 张，点按依次下载防手机闪退）：`;
-  box.append(tip);
-  for(let c=0;c<numChunks;c++){
-    const start=c*chunkSize, end=Math.min(total,(c+1)*chunkSize);
-    const btn=document.createElement('button');btn.type='button';btn.className='chip';
-    btn.textContent=`📦 第 ${c+1} 卷 (${start+1}~${end}张)`;
-    btn.onclick=async()=>{
-      btn.disabled=true;btn.textContent='打包中…';
-      try{
-        const slice=rows.slice(start,end);
-        await exportJsonChunk(slice,`${labelPrefix}part${c+1}of${numChunks}`);
-        btn.classList.add('active');btn.textContent=`✓ 第 ${c+1} 卷已下载`;
-        localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()));
-        updateBackupModalInfo();
-        $('backupStatus').textContent=`已导出第 ${c+1}/${numChunks} 卷（${slice.length} 张）。`;
-      }catch(e){toast('导出失败：'+(e.message||e));btn.textContent=`📦 第 ${c+1} 卷 (${start+1}~${end}张)`}
-      finally{btn.disabled=false}
-    };
-    box.append(btn);
+const T_CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0}return t})();
+function tCrc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=T_CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function tCreateZipBlob(entries){
+  const enc=new TextEncoder(),localParts=[],centralParts=[];let offset=0;
+  for(const ent of entries){
+    const nameBytes=enc.encode(ent.name);
+    const data=ent.data instanceof Uint8Array?ent.data:enc.encode(String(ent.data||''));
+    const crc=tCrc32(data);
+    const lh=new Uint8Array(30+nameBytes.length),lv=new DataView(lh.buffer);
+    lv.setUint32(0,0x04034B50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);lv.setUint32(14,crc,true);
+    lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,nameBytes.length,true);lh.set(nameBytes,30);
+    localParts.push(lh,data);
+    const ch=new Uint8Array(46+nameBytes.length),cv=new DataView(ch.buffer);
+    cv.setUint32(0,0x02014B50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);
+    cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);
+    cv.setUint16(28,nameBytes.length,true);cv.setUint32(42,offset,true);ch.set(nameBytes,46);
+    centralParts.push(ch);offset+=lh.length+data.length;
+  }
+  let cdSize=0;centralParts.forEach(p=>cdSize+=p.length);
+  const eocd=new Uint8Array(22),ev=new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054B50,true);ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);
+  ev.setUint32(12,cdSize,true);ev.setUint32(16,offset,true);
+  return new Blob([...localParts,...centralParts,eocd],{type:'application/zip'});
+}
+async function tReadZipEntries(arrayBuffer){
+  const view=new DataView(arrayBuffer),u8=new Uint8Array(arrayBuffer);let eocdPos=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65557);i--){if(view.getUint32(i,true)===0x06054B50){eocdPos=i;break}}
+  if(eocdPos<0)throw new Error('无效的 ZIP 文件');
+  const cdCount=view.getUint16(eocdPos+10,true);let cdPos=view.getUint32(eocdPos+16,true);
+  const dec=new TextDecoder('utf-8'),out=new Map();
+  for(let i=0;i<cdCount;i++){
+    if(view.getUint32(cdPos,true)!==0x02014B50)break;
+    const method=view.getUint16(cdPos+10,true),compSize=view.getUint32(cdPos+20,true);
+    const nameLen=view.getUint16(cdPos+28,true),extraLen=view.getUint16(cdPos+30,true),commentLen=view.getUint16(cdPos+32,true);
+    const localOff=view.getUint32(cdPos+42,true),name=dec.decode(u8.subarray(cdPos+46,cdPos+46+nameLen));
+    cdPos+=46+nameLen+extraLen+commentLen;
+    const lNameLen=view.getUint16(localOff+26,true),lExtraLen=view.getUint16(localOff+28,true);
+    const dataStart=localOff+30+lNameLen+lExtraLen,rawSlice=u8.subarray(dataStart,dataStart+compSize);
+    if(method===0)out.set(name,rawSlice);
+    else if(method===8&&typeof DecompressionStream!=='undefined'){
+      const ds=new DecompressionStream('deflate-raw');
+      const buf=await new Response(new Blob([rawSlice]).stream().pipeThrough(ds)).arrayBuffer();
+      out.set(name,new Uint8Array(buf));
+    }
+  }
+  return out;
+}
+function tDataUrlToBytes(d){
+  if(!d||!d.includes(','))return new Uint8Array(0);
+  const bin=atob(d.split(',')[1]),u8=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  return u8;
+}
+function tBytesToDataUrl(u8,mime='image/jpeg'){
+  if(!u8||!u8.length)return '';
+  let bin='';for(let i=0;i<u8.length;i+=0x8000)bin+=String.fromCharCode(...u8.subarray(i,i+0x8000));
+  return `data:${mime};base64,${btoa(bin)}`;
+}
+
+const T_MAX_VOL_COUNT=500, T_MAX_VOL_BYTES=120*1024*1024;
+let tZipVols=[], tZipPrefix='', tZipIdx=0;
+
+function renderChunkExportButtons(){
+  const sel=$('backupYearSelect');if(!sel)return;
+  const years=[...new Set(photos.map(p=>String(p.date||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
+  const cur=sel.value;
+  sel.innerHTML=`<option value="all">全部年份 (${photos.length}张)</option>`;
+  years.forEach(y=>{const cnt=photos.filter(p=>String(p.date||'').startsWith(y)).length;const o=document.createElement('option');o.value=y;o.textContent=`${y} 年 (${cnt}张)`;sel.append(o)});
+  if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+}
+
+async function tPlanZipVolumes(rows){
+  const vols=[];let cur=[],curBytes=0;
+  for(const p of rows){
+    const rec=await getImgData(p.id);
+    const bUrl=await dataUrl(rec.blob), tUrl=await dataUrl(rec.thumb);
+    const est=((bUrl?.length||0)+(tUrl?.length||0))*0.75+512;
+    if(cur.length>=T_MAX_VOL_COUNT||(cur.length>0&&curBytes+est>T_MAX_VOL_BYTES)){
+      vols.push(cur);cur=[];curBytes=0;
+    }
+    cur.push(p);curBytes+=est;
+  }
+  if(cur.length)vols.push(cur);
+  return vols;
+}
+
+async function tExportSingleZip(rows,filename){
+  const entries=[],metas=[];
+  for(let i=0;i<rows.length;i++){
+    const p=rows[i];metas.push(stripMeta(p));
+    const rec=await getImgData(p.id);
+    const bUrl=await dataUrl(rec.blob), tUrl=await dataUrl(rec.thumb);
+    if(bUrl)entries.push({name:`images/${p.id}.jpg`,data:tDataUrlToBytes(bUrl)});
+    if(tUrl&&tUrl!==bUrl)entries.push({name:`thumbs/${p.id}.jpg`,data:tDataUrlToBytes(tUrl)});
+    if(i%20===19)await new Promise(r=>setTimeout(r,8));
+  }
+  entries.unshift({name:'meta.json',data:JSON.stringify({format:'cheki-memory-garden-zip',version:3,exportedAt:new Date().toISOString(),photos:metas})});
+  download(tCreateZipBlob(entries),filename);
+}
+
+function tUpdateStepper(){
+  const box=$('zipStepperBox');if(!box)return;
+  if(!tZipVols.length||tZipIdx>=tZipVols.length){box.style.display='none';return}
+  box.style.display='flex';
+  const total=tZipVols.length;
+  $('zipStepperInfo').textContent=`已按 500张/120MB 智能切分 ${total} 卷 · 第 ${tZipIdx+1}/${total} 卷 (${tZipVols[tZipIdx].length} 张)`;
+  $('zipStepNextBtn').textContent=`⬇ 下载第 ${tZipIdx+1} 卷`;
+}
+
+async function tStartZipExport(rows,prefix){
+  if(!rows.length){toast('没有可备份的拍立得');return}
+  $('backupStatus').textContent='正在规划 .zip 分卷…';
+  const vols=await tPlanZipVolumes(rows);
+  const dt=new Date().toISOString().slice(0,10);
+  if(vols.length===1){
+    $('zipStepperBox').style.display='none';
+    await tExportSingleZip(vols[0],`${prefix}-${dt}.zip`);
+    localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()));
+    updateBackupModalInfo();
+    $('backupStatus').textContent=`已完成 .zip 备份（共 ${vols[0].length} 张）。`;
+    toast(`已导出 ${vols[0].length} 张 .zip 备份 📦`);
+  }else{
+    tZipVols=vols;tZipPrefix=prefix;tZipIdx=0;tUpdateStepper();
+    $('backupStatus').textContent=`共 ${rows.length} 张，已拆分为 ${vols.length} 卷，请点击下方步进按钮依次下载。`;
   }
 }
+
+$('zipStepNextBtn').onclick=async()=>{
+  if(tZipIdx>=tZipVols.length)return;
+  const btn=$('zipStepNextBtn');btn.disabled=true;btn.textContent='打包中…';
+  try{
+    const dt=new Date().toISOString().slice(0,10),total=tZipVols.length,slice=tZipVols[tZipIdx];
+    await tExportSingleZip(slice,`${tZipPrefix}-part${tZipIdx+1}of${total}-${dt}.zip`);
+    tZipIdx++;
+    if(tZipIdx>=total){
+      localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()));updateBackupModalInfo();
+      $('backupStatus').textContent=`全部 ${total} 卷 .zip 备份下载完成！`;toast('全部分卷下载完成 🎉');
+    }
+    tUpdateStepper();
+  }catch(e){toast('导出失败：'+(e.message||e))}
+  finally{btn.disabled=false}
+};
 
 $('exportIncBtn').onclick=async()=>{
   try{
     const lastTs=Number(localStorage.getItem(LAST_BACKUP_KEY)||0);
     const inc=photos.filter(p=>(p.updatedAt||p.createdAt||0)>lastTs);
     if(!inc.length){toast('自上次备份以来暂无新增或修改的拍立得 ✿');return}
-    if(inc.length>80){
-      renderChunkExportButtons(inc,'inc-');
-      toast(`本次新增/修改 ${inc.length} 张，请点下方分卷按钮依次导出 ✿`);return;
-    }
-    await exportJsonChunk(inc,'inc');
-    localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()));
-    updateBackupModalInfo();
-    $('backupStatus').textContent=`已导出增量备份（${inc.length} 张）。`;
-    toast(`已导出增量备份（共 ${inc.length} 张）✿`);
+    await tStartZipExport(inc,'cheki-inc');
   }catch(e){toast('增量备份失败：'+(e.message||e))}
 };
 
 $('exportBtn').onclick=async()=>{
   try{
-    if(!photos.length){toast('还没有可备份的拍立得');return}
-    if(photos.length>80){
-      renderChunkExportButtons(photos,'');
-      toast(`当前共 ${photos.length} 张，请用下方分卷按钮依次导出以防手机闪退 ✿`);return;
-    }
-    await exportJsonChunk(photos,'');
-    localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()));
-    updateBackupModalInfo();
-    $('backupStatus').textContent=`已导出完整 JSON 备份（共 ${photos.length} 张）。`;
-    toast(`已导出完整 JSON 备份（共 ${photos.length} 张）✿`);
+    const yr=$('backupYearSelect')?$('backupYearSelect').value:'all';
+    const target=yr==='all'?photos:photos.filter(p=>String(p.date||'').startsWith(yr));
+    await tStartZipExport(target,yr==='all'?'cheki-full':`cheki-${yr}`);
   }catch(e){toast('导出备份失败：'+(e.message||e))}
 };
 
@@ -2389,31 +2494,42 @@ function readFileAsText(file){
   return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result||''));r.onerror=()=>rej(r.error||new Error('读取文件失败'));r.readAsText(file,'utf-8')});
 }
 $('backupFile').onchange=async()=>{
-  const f=$('backupFile').files[0];if(!f)return;
+  const files=Array.from($('backupFile').files||[]);if(!files.length)return;
   const st=$('backupStatus');
   try{
-    if(st)st.textContent='正在读取并导入备份文件…';
-    const raw=(await readFileAsText(f)).replace(/^\uFEFF/,'').trim();
-    const obj=JSON.parse(raw);
-    const list=Array.isArray(obj)?obj:(Array.isArray(obj.photos)?obj.photos:(Array.isArray(obj.items)?obj.items:null));
-    if(!list)throw new Error('JSON 中未找到 photos 列表');
+    if(st)st.textContent=`正在读取并恢复 ${files.length} 个备份文件…`;
     readOnlyMode=false;$('shareBanner').classList.add('hidden');
     $('addBtn').classList.remove('hidden');$('quickUpload').classList.remove('hidden');$('kindFilter').classList.remove('hidden');$('toggleSelectBtn').classList.remove('hidden');
     let okCount=0;
-    for(const item of list){
-      if(!item||typeof item!=='object')continue;
-      const rec={
-        ...item,
-        id:item.id||uuid(),
-        kind:item.kind==='duo'?'duo':'solo',
-        tags:Array.isArray(item.tags)?item.tags:[],
-        blob:await dataUrl(item.blob||item.thumb||''),
-        thumb:await dataUrl(item.thumb||item.blob||''),
-        createdAt:item.createdAt||Date.now(),
-        updatedAt:item.updatedAt||Date.now()
-      };
-      await put(rec);saveHistoryEntry(rec);okCount++;
-      if(okCount%15===0)await new Promise(r=>setTimeout(r,10));
+    for(const f of files){
+      if(f.name.toLowerCase().endsWith('.zip')){
+        const buf=await f.arrayBuffer();
+        const entries=await tReadZipEntries(buf);
+        const metaBytes=entries.get('meta.json');
+        if(!metaBytes)continue;
+        const obj=JSON.parse(new TextDecoder('utf-8').decode(metaBytes));
+        const list=Array.isArray(obj.photos)?obj.photos:(Array.isArray(obj.items)?obj.items:[]);
+        for(const item of list){
+          if(!item||typeof item!=='object')continue;
+          const id=item.id||uuid();
+          const bU8=entries.get(`images/${id}.jpg`), tU8=entries.get(`thumbs/${id}.jpg`);
+          const bUrl=bU8?tBytesToDataUrl(bU8):'', tUrl=tU8?tBytesToDataUrl(tU8):bUrl;
+          const rec={...item,id,kind:item.kind==='duo'?'duo':'solo',tags:Array.isArray(item.tags)?item.tags:[],blob:bUrl||tUrl,thumb:tUrl||bUrl,createdAt:item.createdAt||Date.now(),updatedAt:item.updatedAt||Date.now()};
+          await put(rec);saveHistoryEntry(rec);okCount++;
+          if(okCount%15===0)await new Promise(r=>setTimeout(r,10));
+        }
+      }else{
+        const raw=(await readFileAsText(f)).replace(/^\uFEFF/,'').trim();
+        const obj=JSON.parse(raw);
+        const list=Array.isArray(obj)?obj:(Array.isArray(obj.photos)?obj.photos:(Array.isArray(obj.items)?obj.items:null));
+        if(!list)throw new Error('JSON 中未找到 photos 列表');
+        for(const item of list){
+          if(!item||typeof item!=='object')continue;
+          const rec={...item,id:item.id||uuid(),kind:item.kind==='duo'?'duo':'solo',tags:Array.isArray(item.tags)?item.tags:[],blob:await dataUrl(item.blob||item.thumb||''),thumb:await dataUrl(item.thumb||item.blob||''),createdAt:item.createdAt||Date.now(),updatedAt:item.updatedAt||Date.now()};
+          await put(rec);saveHistoryEntry(rec);okCount++;
+          if(okCount%15===0)await new Promise(r=>setTimeout(r,10));
+        }
+      }
     }
     await refresh();updateBackupModalInfo();
     if(st)st.textContent=`成功恢复 ${okCount} 张拍立得（已合并至当前收藏）。`;
