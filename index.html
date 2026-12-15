@@ -556,6 +556,187 @@ button{cursor:pointer;border:0;background:none}
   .binder-book{padding:14px 14px 14px 28px}
   .binder-page{padding:11px;gap:10px}
 }
+
+/* 拍立得精准扫描仪 & 偶像相识纪念弹窗 */
+.scanner-drop{
+  background:linear-gradient(180deg,#fcfaf4,#f5efe2);
+  border:1.5px dashed #cfc2a9;border-radius:18px;padding:18px 16px;text-align:center;
+  transition:.18s ease;
+}
+.scanner-drop.dragover{border-color:var(--green);background:#eef4ea;transform:scale(1.01)}
+.scanner-actions-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+.scanner-queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin-top:12px;max-height:360px;overflow:auto;padding:2px}
+.scan-card{
+  background:#fffefb;border:1px solid var(--line);border-radius:14px;padding:8px;
+  display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 12px rgba(70,83,62,.06);
+  position:relative;
+}
+.scan-thumb-wrap{
+  aspect-ratio:54/86;width:100%;border-radius:8px;overflow:hidden;
+  background:#f1ece0;display:grid;place-items:center;position:relative;border:1px solid #e7dfd0;
+}
+.scan-thumb-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+.scan-badge{
+  position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:999px;
+  font-size:10px;font-weight:700;background:#ffffffeb;color:var(--deep);border:1px solid #e2dac9;
+}
+.scan-badge.done{background:#edf5ea;color:#3d5e39;border-color:#bfd4b9}
+.scan-card-btns{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.scan-mini-btn{
+  padding:5px 6px;border-radius:8px;font-size:11px;font-weight:600;
+  background:#f3efe4;color:var(--ink);border:1px solid #e4dccb;transition:.15s;
+}
+.scan-mini-btn:hover{background:#e7efe3;border-color:#bfd0b9;color:var(--deep)}
+.scan-mini-btn.del{color:#9a4d47;background:#fbf1ef;border-color:#ecd1cc}
+.scan-canvas-stage{
+  position:relative;width:100%;background:#262925;border-radius:16px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;min-height:320px;max-height:62vh;
+  touch-action:none;user-select:none;
+}
+.scan-canvas-stage canvas{max-width:100%;max-height:62vh;display:block;cursor:crosshair}
+
+/* 推活排行 · 初遇与相伴纪念卡 */
+.milestone-hero{
+  background:linear-gradient(135deg,#f8f4ea 0%,#eef3ea 52%,#f8ece8 100%);
+  border:1px solid #e3dac7;border-radius:18px;padding:16px 18px;text-align:center;
+  margin-bottom:14px;position:relative;overflow:hidden;
+}
+.milestone-days{
+  font-family:var(--serif);font-size:30px;font-weight:800;color:var(--deep);
+  letter-spacing:.02em;margin:4px 0;line-height:1.2;
+}
+.milestone-days span{color:#c9635b;margin:0 3px}
+.milestone-sub{font-size:12px;color:#6c7465;line-height:1.6}
+.milestone-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.milestone-pair{grid-template-columns:1fr}}
+.milestone-cheki{
+  background:#fffefb;border:1px solid var(--line);border-radius:16px;padding:12px;
+  box-shadow:0 8px 20px rgba(70,83,62,.08);cursor:pointer;transition:transform .16s ease,box-shadow .16s ease;
+  display:flex;flex-direction:column;gap:8px;
+}
+.milestone-cheki:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(70,83,62,.13)}
+.milestone-tag{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font-size:11px;font-weight:700;align-self:flex-start;
+}
+.milestone-tag.first{background:#edf4ea;color:#415f3d;border:1px solid #c7d9c2}
+.milestone-tag.latest{background:#fbeeed;color:#9b4a43;border:1px solid #ecc6c1}
+.milestone-frame{
+  background:#faf7f0;border:1px solid #ece4d5;border-radius:10px;padding:8px;
+  aspect-ratio:54/86;display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.milestone-frame img{width:100%;height:100%;object-fit:contain;border-radius:4px}
+.milestone-meta{font-size:12px;color:var(--ink)}
+.milestone-meta strong{display:block;font-size:13px;color:var(--deep);margin-bottom:2px}
+.milestone-meta small{color:var(--muted);display:block;line-height:1.45}
+
+
+/* ========== 主题装扮工坊 ========== */
+body.theme-applied{transition:background-color .35s ease,color .25s ease}
+body.theme-applied .topbar{transition:background .3s ease,border-color .3s ease}
+body.theme-applied .card-panel,
+body.theme-applied .photo-card,
+body.theme-applied .blog-shell,
+body.theme-applied .ticket-stub{transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,border-radius .3s ease}
+
+body.theme-applied .card-panel,
+body.theme-applied .blog-shell{border-radius:var(--theme-radius,24px)}
+body.theme-applied .photo-card{border-radius:calc(var(--theme-radius,24px) - 6px)}
+
+
+/* 主题面板 */
+.theme-panel-overlay{
+  position:fixed;inset:0;z-index:40;background:rgba(40,36,32,.42);
+  backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;
+  padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));
+}
+.theme-panel-overlay.show{display:flex;animation:fadeUp .2s ease}
+.theme-panel{
+  width:min(440px,100%);max-height:min(86vh,720px);overflow:hidden;display:flex;flex-direction:column;
+  background:var(--paper);border:1px solid var(--line);border-radius:24px 24px 18px 18px;
+  box-shadow:0 24px 60px rgba(40,36,32,.28);
+}
+.theme-panel-head{
+  padding:16px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--line);flex-shrink:0;
+}
+.theme-panel-head h3{margin:0;font-family:var(--serif);font-size:17px;color:var(--deep);display:flex;align-items:center;gap:8px}
+.theme-panel-close{
+  width:32px;height:32px;border-radius:50%;background:var(--cream);border:1px solid var(--line);
+  color:var(--muted);font-size:16px;display:grid;place-items:center;flex-shrink:0;
+}
+.theme-panel-close:hover{background:#efe8db;color:var(--deep)}
+.theme-panel-body{overflow-y:auto;padding:14px 16px 20px;-webkit-overflow-scrolling:touch}
+.theme-section-label{
+  font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin:4px 0 10px;
+  display:flex;align-items:center;gap:6px;
+}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.theme-card{
+  position:relative;border-radius:16px;border:2px solid transparent;padding:12px 12px 10px;
+  cursor:pointer;text-align:left;overflow:hidden;min-height:92px;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+  box-shadow:0 4px 14px rgba(60,50,40,.08);
+}
+.theme-card:hover{transform:translateY(-2px)}
+.theme-card.active{border-color:var(--green);box-shadow:0 0 0 2px var(--green),0 8px 20px rgba(80,100,70,.18)}
+.theme-card-preview{
+  position:absolute;inset:0;opacity:.92;pointer-events:none;
+}
+.theme-card-content{position:relative;z-index:1}
+.theme-card-emoji{font-size:22px;line-height:1;margin-bottom:6px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.12))}
+.theme-card-name{font-size:12.5px;font-weight:700;color:inherit;line-height:1.3;margin-bottom:2px}
+.theme-card-desc{font-size:10px;opacity:.75;line-height:1.35}
+.theme-card .check-dot{
+  position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;
+  background:var(--green);color:#fff;font-size:11px;display:none;place-items:center;z-index:2;
+  box-shadow:0 2px 6px rgba(80,100,70,.3);
+}
+.theme-card.active .check-dot{display:grid}
+
+.icon-mix-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;
+}
+.icon-mix-row label{font-size:12px;color:var(--deep);font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer}
+.icon-mix-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--green)}
+.icon-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
+.icon-pick{
+  aspect-ratio:1;border-radius:14px;border:2px solid var(--line);background:var(--paper);
+  display:grid;place-items:center;cursor:pointer;padding:6px;transition:.15s;
+}
+.icon-pick:hover{border-color:#c6d4bb;transform:scale(1.04)}
+.icon-pick.active{border-color:var(--green);background:var(--accent-soft);box-shadow:0 0 0 2px var(--green)}
+.icon-pick svg,.icon-pick .icon-emoji{width:28px;height:28px;display:block}
+.icon-pick .icon-emoji{font-size:22px;line-height:1;text-align:center}
+
+.fab-item.theme{background:linear-gradient(135deg,#f7e8ec,#e8f0e6);color:#5a4a52;border:1px solid #e5d4d8}
+.fab-item.theme:hover{background:linear-gradient(135deg,#f0dce2,#dce8da)}
+
+/* 暗色主题护眼适配 */
+body.theme-night{color:#d8dce8}
+body.theme-night .topbar{background:rgba(22,28,42,.92);border-bottom-color:#2a3348}
+body.theme-night .nav-tab{color:#9aa3b8}
+body.theme-night .nav-tab.active{background:var(--green);color:#fff}
+body.theme-night .soft-btn{background:#1e2638;border-color:#2e3a52;color:#b8c0d4}
+body.theme-night .card-panel,
+body.theme-night .photo-card,
+body.theme-night .blog-shell,
+body.theme-night .ticket-stub,
+body.theme-night .gacha-panel{background:var(--paper)!important;border-color:var(--line)!important}
+body.theme-night .share-banner{background:#1a2233;border-color:#2a3348;color:#a8b2c8}
+body.theme-night .eyebrow{color:#7a849c}
+body.theme-night .serif-title,
+body.theme-night .section-head h2,
+body.theme-night .brand-title{color:var(--deep)}
+body.theme-night .fab-menu{background:#1e2638f5;border-color:#2e3a52}
+body.theme-night .theme-panel{background:#1a2230;border-color:#2e3a52}
+body.theme-night .theme-panel-head{border-bottom-color:#2e3a52}
+body.theme-night .icon-mix-row{background:#151c2a;border-color:#2e3a52}
+body.theme-night .icon-pick{background:#1e2638;border-color:#2e3a52}
+body.theme-night .lock-card{background:#1a2230;border-color:#2e3a52}
+body.theme-night .toast{background:#1e2638;color:#d8dce8;border-color:#2e3a52}
+
 </style></head>
 <body>
 <div class="app">
@@ -697,7 +878,7 @@ button{cursor:pointer;border:0;background:none}
       </div>
     </section>
 
-    <!-- 4. 妙妙游乐场：拍立得记忆翻翻乐 + 回忆盲盒机 -->
+    <!-- 4. 妙妙游乐场：拍立得记忆翻翻乐 + 拍立得精准扫描仪 -->
     <section class="view-section" id="view-play">
       <div class="home-grid">
         <div class="card-panel">
@@ -719,16 +900,35 @@ button{cursor:pointer;border:0;background:none}
 
         <div class="card-panel" style="display:flex;flex-direction:column;justify-content:space-between">
           <div>
-            <div class="eyebrow">MYSTERY CHEKI ENVELOPE</div>
-            <h2 class="serif-title" style="margin:2px 0 0">🎁 今日拍立得盲盒信封</h2>
-            <p class="sub" style="margin:4px 0 12px">点击下方信封，随机拆开一张过去拍下的拍立得与当时写下的回忆～</p>
-            <div id="mysteryBox" style="background:#faf6ee;border:1.5px dashed #d8ceb8;border-radius:18px;padding:18px;text-align:center;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer">
-              <div style="font-size:40px;margin-bottom:8px">💌</div>
-              <div style="font-weight:700;color:#4f664b">点击拆开回忆盲盒</div>
-              <div class="sub" style="margin-top:4px">每次都会抽到不同的珍藏瞬间</div>
+            <div class="eyebrow">INSTAX CHEKI PRECISION SCANNER</div>
+            <h2 class="serif-title" style="margin:2px 0 0">📷 拍立得精准扫描仪</h2>
+            <p class="sub" style="margin:4px 0 12px">批量选入斜拍的拍立得照片，自动抠除桌面背景、矫正透视畸变并提亮白边，还原扫描仪质感 ✿</p>
+            <div class="scanner-drop" id="scannerDrop">
+              <div style="font-size:32px;margin-bottom:6px">🖼️</div>
+              <div style="font-weight:700;color:#445d42;margin-bottom:4px">批量选择或拖入拍立得实拍照片</div>
+              <div class="sub" style="margin-bottom:10px">支持多选 · 纯本地处理不上传 · 可手动微调四角</div>
+              <label for="scannerFileInput" class="soft-btn primary-pill" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">＋ 选择照片批量扫描</label>
+              <input type="file" id="scannerFileInput" accept="image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+              <div style="margin-top:10px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12px;color:#5c6a57">
+                <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+                  <input type="checkbox" id="scannerAutoEnhance" checked> ✨ 自动去反光 & 均白提亮
+                </label>
+                <span id="scannerStatusText">待选入照片</span>
+              </div>
+              <div class="sub" style="margin-top:6px;font-size:11px;color:#7a826f">💡 拍摄小贴士：手机微斜避开顶灯倒影 + 放在深色纯色桌面，可一次精准出片免手调</div>
+            </div>
+            <div class="scanner-queue" id="scannerQueue"></div>
+          </div>
+          <div class="scanner-actions-bar">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="soft-btn" id="scannerClearBtn">清空队列</button>
+              <button type="button" class="soft-btn" id="scannerRescanAllBtn">↻ 重扫全部</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="soft-btn" id="scannerDownloadAllBtn">💾 下载全部扫描图</button>
+              <button type="button" class="soft-btn primary-pill" id="scannerImportBtn">📥 送入分拣台入库</button>
             </div>
           </div>
-          <button type="button" class="soft-btn primary-pill" id="mysteryDrawBtn" style="margin-top:12px;width:100%">✨ 再拆一个盲盒</button>
         </div>
       </div>
     </section>
@@ -741,7 +941,7 @@ button{cursor:pointer;border:0;background:none}
             <div>
               <div class="eyebrow">ANNUAL CHEKI TOP 9 HALL</div>
               <h2 class="serif-title">本年度拍立得 TOP 9 殿堂</h2>
-              <p class="sub" style="margin:4px 0 0">记录这一年陪伴你最多次的九位小偶像，点击任意卡片直达她的手账博客 ✿</p>
+              <p class="sub" style="margin:4px 0 0">记录这一年陪伴你最多次的九位小偶像，点击任意卡片查看初遇与相伴纪念日 ✿</p>
             </div>
             <div class="rank-tools">
               <select class="filter" id="rankYearSelect"></select>
@@ -849,6 +1049,55 @@ button{cursor:pointer;border:0;background:none}
     <div class="modal-actions">
       <button type="button" class="secondary" data-close="batchEditModal">取消</button>
       <button type="button" class="primary" id="saveBatchEditBtn">保存全部修改</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- 拍立得扫描 · 四角透视微调弹窗 -->
+<div class="overlay" id="scannerCropModal">
+  <div class="modal wide">
+    <div class="modal-head">
+      <h3 id="scannerCropTitle">✂️ 手动微调拍立得四角</h3>
+      <button class="close" data-close="scannerCropModal">×</button>
+    </div>
+    <p class="sub" style="margin:0 0 10px">拖动四个绿色圆点对齐拍立得的四个外框角，系统会自动抠除背景并拉直为标准 Instax Mini 比例（54:86）。</p>
+    <div class="scan-canvas-stage" id="scannerStage">
+      <canvas id="scannerEditCanvas"></canvas>
+    </div>
+    <div class="modal-actions" style="justify-content:space-between;margin-top:12px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="secondary" id="scannerRedetectBtn">↻ 自动重识别</button>
+        <button type="button" class="secondary" id="scannerResetQuadBtn">↺ 重置方框</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="secondary" data-close="scannerCropModal">取消</button>
+        <button type="button" class="primary" id="scannerApplyQuadBtn">✓ 确认矫正这张</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 推活排行 · 初遇与相伴纪念卡弹窗 -->
+<div class="overlay" id="idolMilestoneModal">
+  <div class="modal" style="width:min(620px,100%)">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="top9-dot" id="msDot" style="width:12px;height:12px;border-radius:50%;display:inline-block"></span>
+        <h3 id="msTitle" style="margin:0">初遇与相伴纪念</h3>
+        <span id="msGroupBadge" class="chip" style="font-size:11px;padding:2px 9px"></span>
+      </div>
+      <button class="close" data-close="idolMilestoneModal">×</button>
+    </div>
+    <div class="milestone-hero">
+      <div class="eyebrow">CHEKI ANNIVERSARY</div>
+      <div class="milestone-days" id="msDaysHeadline">与她相识的第 <span>—</span> 天</div>
+      <div class="milestone-sub" id="msSummarySub">正在统计拍立得时间轴…</div>
+    </div>
+    <div class="milestone-pair" id="msPairBox"></div>
+    <div class="modal-actions" style="justify-content:space-between;margin-top:14px">
+      <button type="button" class="secondary" data-close="idolMilestoneModal">关闭</button>
+      <button type="button" class="primary" id="msGoBinderBtn">📖 进入她的活页档案 →</button>
     </div>
   </div>
 </div>
@@ -973,6 +1222,7 @@ button{cursor:pointer;border:0;background:none}
   <div class="fab-menu down left" id="fabMenu">
     <button type="button" class="fab-item upload" id="addBtn">＋ 批量分拣上传</button>
     <button type="button" class="fab-item share" id="backupBtn">📤 分享 / 备份</button>
+    <button type="button" class="fab-item theme" id="themeBtn">🎨 主题装扮工坊</button>
   </div>
   <div class="heart-fab" id="heartFab" title="拖动移动位置 · 点击展开功能菜单" role="button" aria-label="功能菜单">
     <svg viewBox="0 0 64 60" aria-hidden="true">
@@ -986,6 +1236,27 @@ button{cursor:pointer;border:0;background:none}
       <path d="M32 56C30.8 56 4 38.6 4 19.6 4 9.8 11.6 3 20.5 3c5.3 0 9.8 2.6 11.5 6.4C33.7 5.6 38.2 3 43.5 3 52.4 3 60 9.8 60 19.6 60 38.6 33.2 56 32 56z" fill="url(#heartGrad)" stroke="#fffdf9" stroke-width="3"/>
     </svg>
     <span class="heart-fab-icon">＋</span>
+  </div>
+</div>
+
+
+<!-- 主题装扮工坊面板 -->
+<div class="theme-panel-overlay" id="themePanelOverlay">
+  <div class="theme-panel" role="dialog" aria-labelledby="themePanelTitle">
+    <div class="theme-panel-head">
+      <h3 id="themePanelTitle">🎨 主题装扮工坊</h3>
+      <button type="button" class="theme-panel-close" id="themePanelClose" aria-label="关闭">×</button>
+    </div>
+    <div class="theme-panel-body">
+      <div class="theme-section-label">✨ 一键换装 · 10 套精选主题</div>
+      <div class="theme-grid" id="themeGrid"></div>
+      <div class="theme-section-label">🖼️ 浮动图标自由混搭</div>
+      <div class="icon-mix-row">
+        <label><input type="checkbox" id="iconAutoFollow" checked> 随主题自动换图标</label>
+      </div>
+      <div class="icon-grid" id="iconGrid"></div>
+      <p class="sub" style="margin:6px 0 0;font-size:11px;color:var(--muted)">取消勾选后可单独挑选任意图标，位置与选择会自动记住～</p>
+    </div>
   </div>
 </div>
 
@@ -1305,9 +1576,21 @@ document.querySelectorAll('.nav-tab').forEach(t=>t.onclick=()=>switchView(t.data
 document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>switchView(b.dataset.jump));
 
 function jumpToIdolBlog(groupName,idolName){
-  blogGroup=(groupName||'独立 / 未填写团体').trim();
-  blogIdol=(idolName||'未命名成员').trim();
-  switchView('blog');
+  const g=(groupName||'').trim();
+  const i=(idolName||'').trim();
+  switchView('binder');
+  renderBinderFilter();
+  const gSel=$('binderGroupFilter'), iSel=$('binderFilter');
+  if(gSel){
+    const hasG=[...gSel.options].some(o=>o.value===g);
+    gSel.value=hasG?g:'__ALL__';
+  }
+  if(iSel){
+    const hasI=[...iSel.options].some(o=>o.value===i);
+    iSel.value=hasI?i:'__ALL__';
+  }
+  if(typeof binderPageIdx!=='undefined')binderPageIdx=0;
+  renderBinder();
 }
 
 async function refresh(){
@@ -1789,24 +2072,702 @@ if($('randomChekiNoteBtn'))$('randomChekiNoteBtn').onclick=()=>{
 };
 
 
-async function drawMysteryCheki(){
-  const box=$('mysteryBox');if(!box)return;
-  if(!photos.length){toast('先上传几张拍立得就可以拆盲盒啦 🍅');return}
-  const p=photos[Math.floor(Math.random()*photos.length)];
-  const rec=await getImgData(p.id);
-  const src=await dataUrl(rec.thumb||rec.blob);
-  box.innerHTML='';
-  const im=document.createElement('img');
-  im.src=src;im.style.cssText='max-height:170px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.1);margin-bottom:10px;object-fit:contain';
-  const title=document.createElement('div');title.style.cssText='font-weight:700;font-size:14px;color:#3d533c';
-  title.textContent=`♡ ${p.idol||'珍藏拍立得'} ${p.date?'· '+p.date:''}`;
-  const note=document.createElement('div');note.className='sub';note.style.marginTop='4px';
-  note.textContent=p.note||p.event||'这一格画面悄悄替你记住了当天的心动 ✿';
-  box.append(im,title,note);
-  box.onclick=()=>openViewer(p);
+// ===== 拍立得精准扫描仪 (Instax Up! 风格 · 轮廓识别 + 4点透视矫正 + 自动增白) =====
+const scannerState={items:[],editingIdx:-1,dragCorner:-1,viewScale:1,viewOx:0,viewOy:0};
+
+function loadImgFromFile(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file);
+    const img=new Image();
+    img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('图片读取失败'))};
+    img.src=url;
+  });
 }
-if($('mysteryBox'))$('mysteryBox').onclick=drawMysteryCheki;
-if($('mysteryDrawBtn'))$('mysteryDrawBtn').onclick=drawMysteryCheki;
+
+function defaultChekiQuad(w,h){
+  const isLand=w>h*1.15;
+  const padX=w*(isLand?0.18:0.12), padY=h*(isLand?0.10:0.09);
+  return [
+    {x:padX,y:padY},
+    {x:w-padX,y:padY},
+    {x:w-padX,y:h-padY},
+    {x:padX,y:h-padY}
+  ];
+}
+
+function convexHull2D(points){
+  const pts=[...points].sort((a,b)=>a.x-b.x||a.y-b.y);
+  if(pts.length<=2)return pts;
+  const cross=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
+  const lower=[];
+  for(const p of pts){
+    while(lower.length>=2&&cross(lower[lower.length-2],lower[lower.length-1],p)<=0)lower.pop();
+    lower.push(p);
+  }
+  const upper=[];
+  for(let i=pts.length-1;i>=0;i--){
+    const p=pts[i];
+    while(upper.length>=2&&cross(upper[upper.length-2],upper[upper.length-1],p)<=0)upper.pop();
+    upper.push(p);
+  }
+  return lower.slice(0,-1).concat(upper.slice(0,-1));
+}
+
+function minAreaRectQuad(pts,scale){
+  const hull=convexHull2D(pts);
+  if(hull.length<4)return null;
+  let bestArea=1e18,bestRect=null;
+  for(let i=0;i<hull.length;i++){
+    const p1=hull[i],p2=hull[(i+1)%hull.length];
+    const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x);
+    const ca=Math.cos(-ang),sa=Math.sin(-ang);
+    let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+    for(const p of hull){
+      const rx=p.x*ca-p.y*sa, ry=p.x*sa+p.y*ca;
+      if(rx<mnx)mnx=rx;if(rx>mxx)mxx=rx;
+      if(ry<mny)mny=ry;if(ry>mxy)mxy=ry;
+    }
+    const area=(mxx-mnx)*(mxy-mny);
+    if(area<bestArea){
+      bestArea=area;
+      const ca2=Math.cos(ang),sa2=Math.sin(ang);
+      bestRect=[
+        {x:mnx,y:mny},{x:mxx,y:mny},{x:mxx,y:mxy},{x:mnx,y:mxy}
+      ].map(r=>({x:(r.x*ca2-r.y*sa2)/scale,y:(r.x*sa2+r.y*ca2)/scale}));
+    }
+  }
+  if(!bestRect)return null;
+  const cx=bestRect.reduce((s,p)=>s+p.x,0)/4;
+  const cy=bestRect.reduce((s,p)=>s+p.y,0)/4;
+  bestRect.sort((a,b)=>Math.atan2(a.y-cy,a.x-cx)-Math.atan2(b.y-cy,b.x-cx));
+  let tlIdx=0,minSum=1e9;
+  for(let i=0;i<4;i++){
+    const s=bestRect[i].x+bestRect[i].y;
+    if(s<minSum){minSum=s;tlIdx=i}
+  }
+  return [0,1,2,3].map(k=>bestRect[(tlIdx+k)%4]);
+}
+
+function fitLineTrimmed(pts){
+  if(pts.length<4)return null;
+  const fit=arr=>{
+    const mx=arr.reduce((s,p)=>s+p.x,0)/arr.length;
+    const my=arr.reduce((s,p)=>s+p.y,0)/arr.length;
+    let sxx=0,syy=0,sxy=0;
+    for(const p of arr){const dx=p.x-mx,dy=p.y-my;sxx+=dx*dx;syy+=dy*dy;sxy+=dx*dy}
+    const ang=0.5*Math.atan2(2*sxy,sxx-syy);
+    const nx=-Math.sin(ang),ny=Math.cos(ang);
+    return {nx,ny,c:nx*mx+ny*my};
+  };
+  let L=fit(pts);
+  // 两轮剔除离群点（避免反光或圆角拉偏直线）
+  for(let iter=0;iter<2;iter++){
+    const dists=pts.map(p=>({p,d:Math.abs(L.nx*p.x+L.ny*p.y-L.c)})).sort((a,b)=>a.d-b.d);
+    const keep=Math.max(4,Math.floor(dists.length*0.72));
+    L=fit(dists.slice(0,keep).map(x=>x.p));
+  }
+  return L;
+}
+
+function intersectLines(L1,L2){
+  const det=L1.nx*L2.ny-L2.nx*L1.ny;
+  if(Math.abs(det)<1e-6)return null;
+  return {
+    x:(L1.c*L2.ny-L2.c*L1.ny)/det,
+    y:(L1.nx*L2.c-L2.nx*L1.c)/det
+  };
+}
+
+function snapPerspectiveQuad(boundaryPts,rectQuad,scale){
+  if(!boundaryPts||boundaryPts.length<20||!rectQuad)return rectQuad;
+  const sidePts=[[],[],[],[]];
+  const rectS=rectQuad.map(p=>({x:p.x*scale,y:p.y*scale}));
+  for(const bp of boundaryPts){
+    let bestSide=-1,bestD=1e9;
+    for(let s=0;s<4;s++){
+      const a=rectS[s],b=rectS[(s+1)%4];
+      const vx=b.x-a.x,vy=b.y-a.y,len=Math.hypot(vx,vy)||1;
+      const t=((bp.x-a.x)*vx+(bp.y-a.y)*vy)/(len*len);
+      if(t<0.10||t>0.90)continue;
+      const d=Math.abs((bp.x-a.x)*vy-(bp.y-a.y)*vx)/len;
+      if(d<len*0.18&&d<bestD){bestD=d;bestSide=s}
+    }
+    if(bestSide!==-1)sidePts[bestSide].push(bp);
+  }
+  const lines=sidePts.map((pts,s)=>{
+    const fitted=fitLineTrimmed(pts);
+    if(fitted)return fitted;
+    const a=rectS[s],b=rectS[(s+1)%4];
+    const len=Math.hypot(b.x-a.x,b.y-a.y)||1;
+    const nx=-(b.y-a.y)/len, ny=(b.x-a.x)/len;
+    return {nx,ny,c:nx*a.x+ny*a.y};
+  });
+  const snapped=[];
+  const maxShift=Math.hypot(rectS[1].x-rectS[0].x,rectS[1].y-rectS[0].y)*0.22;
+  for(let i=0;i<4;i++){
+    const pt=intersectLines(lines[(i+3)%4],lines[i]);
+    if(!pt||Math.hypot(pt.x-rectS[i].x,pt.y-rectS[i].y)>maxShift)return rectQuad;
+    snapped.push({x:pt.x/scale,y:pt.y/scale});
+  }
+  // 轻微内缩 0.7% 消除抗锯齿黑边与圆角桌面露缝
+  const cx=snapped.reduce((s,p)=>s+p.x,0)/4;
+  const cy=snapped.reduce((s,p)=>s+p.y,0)/4;
+  return snapped.map(p=>({x:cx+(p.x-cx)*0.993,y:cy+(p.y-cy)*0.993}));
+}
+
+function detectChekiQuad(img){
+  const w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+  const maxSide=340;
+  const scale=Math.min(1,maxSide/Math.max(w,h));
+  const aw=Math.max(40,Math.round(w*scale)), ah=Math.max(40,Math.round(h*scale));
+  const c=document.createElement('canvas');c.width=aw;c.height=ah;
+  const ctx=c.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(img,0,0,aw,ah);
+  const d=ctx.getImageData(0,0,aw,ah).data;
+  const n=aw*ah;
+  const luma=new Float32Array(n), sat=new Float32Array(n);
+  for(let i=0;i<n;i++){
+    const r=d[i*4],g=d[i*4+1],b=d[i*4+2];
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    luma[i]=0.299*r+0.587*g+0.114*b;
+    sat[i]=mx>0?(mx-mn)/mx:0;
+  }
+
+  let bestScore=-1e9, bestPts=null, bestBoundary=null;
+  const qx=new Int32Array(n), qy=new Int32Array(n);
+
+  for(const thr of [204,188,172,156]){
+    const mask=new Uint8Array(n);
+    for(let i=0;i<n;i++)if(luma[i]>=thr&&sat[i]<0.25)mask[i]=1;
+    const dil=new Uint8Array(n);
+    for(let y=1;y<ah-1;y++){
+      for(let x=1;x<aw-1;x++){
+        const idx=y*aw+x;
+        if(mask[idx]||mask[idx-1]||mask[idx+1]||mask[idx-aw]||mask[idx+aw])dil[idx]=1;
+      }
+    }
+    const compId=new Int32Array(n);
+    let curId=0;
+    for(let y=1;y<ah-1;y++){
+      for(let x=1;x<aw-1;x++){
+        const start=y*aw+x;
+        if(!dil[start]||compId[start])continue;
+        curId++;
+        let head=0,tail=0;
+        qx[tail]=x;qy[tail]=y;tail++;compId[start]=curId;
+        let minX=x,maxX=x,minY=y,maxY=y,edgeHits=0;
+        const pts=[], boundary=[];
+        while(head<tail){
+          const cx=qx[head],cy=qy[head];head++;
+          const pt={x:cx,y:cy};
+          pts.push(pt);
+          if(cx<=1||cx>=aw-2||cy<=1||cy>=ah-2)edgeHits++;
+          if(cx<minX)minX=cx;if(cx>maxX)maxX=cx;
+          if(cy<minY)minY=cy;if(cy>maxY)maxY=cy;
+          const nb=[cy*aw+cx-1,cy*aw+cx+1,(cy-1)*aw+cx,(cy+1)*aw+cx];
+          const nx=[cx-1,cx+1,cx,cx], ny=[cy,cy,cy-1,cy+1];
+          let isOuter=false;
+          for(let k=0;k<4;k++){
+            const ni=nb[k];
+            if(ni<0||ni>=n||!dil[ni]){isOuter=true;continue}
+            if(!compId[ni]){
+              compId[ni]=curId;qx[tail]=nx[k];qy[tail]=ny[k];tail++;
+            }
+          }
+          // 优先取未膨胀前的真实白纸外缘像素做直线拟合
+          if(isOuter&&mask[cy*aw+cx])boundary.push(pt);
+        }
+        const bw=maxX-minX+1, bh=maxY-minY+1;
+        const areaRatio=(bw*bh)/n;
+        if(areaRatio<0.06||areaRatio>0.88||bw<24||bh<24)continue;
+        const ar=bw/bh;
+        const arFit=Math.min(Math.abs(ar-0.628),Math.abs(ar-1.592));
+        if(arFit>0.42)continue;
+        const ix0=minX+Math.floor(bw*0.20), ix1=minX+Math.floor(bw*0.80);
+        const iy0=minY+Math.floor(bh*0.14), iy1=minY+Math.floor(bh*0.70);
+        let inSum=0, inCnt=0;
+        for(let iy=iy0;iy<iy1;iy+=2){
+          for(let ix=ix0;ix<ix1;ix+=2){inSum+=luma[iy*aw+ix];inCnt++}
+        }
+        const innerLuma=inCnt?inSum/inCnt:255;
+        const innerBonus=innerLuma<thr-18?0.6:-0.75;
+        const cxMid=(minX+maxX)/2/aw, cyMid=(minY+maxY)/2/ah;
+        const centerDist=Math.hypot(cxMid-0.5,cyMid-0.5);
+        const borderPen=edgeHits>14?3.0:0;
+        const score=areaRatio*2.0-arFit*1.5-centerDist*0.8-borderPen+innerBonus;
+        if(score>bestScore){bestScore=score;bestPts=pts;bestBoundary=boundary}
+      }
+    }
+    if(bestScore>0.65&&bestPts)break;
+  }
+
+  if(bestPts&&bestScore>0.0){
+    const rect=minAreaRectQuad(bestPts,scale);
+    if(rect){
+      const quad=snapPerspectiveQuad(bestBoundary&&bestBoundary.length>=20?bestBoundary:convexHull2D(bestPts),rect,scale);
+      return {quad,autoFound:true};
+    }
+  }
+  return {quad:defaultChekiQuad(w,h),autoFound:false};
+}
+
+function solveHomography(srcPts,dstPts){
+  const A=[];
+  for(let i=0;i<4;i++){
+    const xs=srcPts[i].x,ys=srcPts[i].y,xd=dstPts[i].x,yd=dstPts[i].y;
+    A.push([xs,ys,1,0,0,0,-xd*xs,-xd*ys,xd]);
+    A.push([0,0,0,xs,ys,1,-yd*xs,-yd*ys,yd]);
+  }
+  for(let i=0;i<8;i++){
+    let maxR=i;
+    for(let r=i+1;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[maxR][i]))maxR=r;
+    [A[i],A[maxR]]=[A[maxR],A[i]];
+    const piv=A[i][i]||1e-12;
+    for(let c=i;c<9;c++)A[i][c]/=piv;
+    for(let r=0;r<8;r++){
+      if(r===i)continue;
+      const f=A[r][i];
+      for(let c=i;c<9;c++)A[r][c]-=f*A[i][c];
+    }
+  }
+  return [A[0][8],A[1][8],A[2][8],A[3][8],A[4][8],A[5][8],A[6][8],A[7][8],1];
+}
+
+function cubicWeight(t){
+  const a=-0.5, at=Math.abs(t);
+  if(at<=1)return (a+2)*at*at*at-(a+3)*at*at+1;
+  if(at<2)return a*at*at*at-5*a*at*at+8*a*at-4*a;
+  return 0;
+}
+
+function warpChekiCanvas(img,quad,enhanceWhite=true){
+  const sw=img.naturalWidth||img.width, sh=img.naturalHeight||img.height;
+  const sc=document.createElement('canvas');sc.width=sw;sc.height=sh;
+  const sctx=sc.getContext('2d',{willReadFrequently:true});
+  sctx.drawImage(img,0,0,sw,sh);
+  const srcData=sctx.getImageData(0,0,sw,sh).data;
+
+  const topW=Math.hypot(quad[1].x-quad[0].x,quad[1].y-quad[0].y);
+  const leftH=Math.hypot(quad[3].x-quad[0].x,quad[3].y-quad[0].y);
+  const isLand=topW>leftH*1.18;
+  const outW=isLand?1290:810, outH=isLand?810:1290;
+
+  const dstPts=[{x:0,y:0},{x:outW-1,y:0},{x:outW-1,y:outH-1},{x:0,y:outH-1}];
+  const H=solveHomography(dstPts,quad);
+
+  const oc=document.createElement('canvas');oc.width=outW;oc.height=outH;
+  const octx=oc.getContext('2d');
+  const outImg=octx.createImageData(outW,outH);
+  const od=outImg.data;
+
+  // Catmull-Rom 双三次插值，显著提升透视拉直后的清晰度
+  for(let y=0;y<outH;y++){
+    for(let x=0;x<outW;x++){
+      const denom=H[6]*x+H[7]*y+H[8];
+      const sx=(H[0]*x+H[1]*y+H[2])/denom;
+      const sy=(H[3]*x+H[4]*y+H[5])/denom;
+      const x0=Math.floor(sx), y0=Math.floor(sy);
+      const oi=(y*outW+x)*4;
+      if(x0<0||x0>=sw||y0<0||y0>=sh){
+        od[oi]=250;od[oi+1]=248;od[oi+2]=243;od[oi+3]=255;continue;
+      }
+      if(x0>=1&&x0<sw-2&&y0>=1&&y0<sh-2){
+        const fx=sx-x0, fy=sy-y0;
+        const wx=[cubicWeight(fx+1),cubicWeight(fx),cubicWeight(fx-1),cubicWeight(fx-2)];
+        const wy=[cubicWeight(fy+1),cubicWeight(fy),cubicWeight(fy-1),cubicWeight(fy-2)];
+        let r=0,g=0,b=0;
+        for(let j=0;j<4;j++){
+          const row=((y0-1+j)*sw+(x0-1))*4;
+          const wyj=wy[j];
+          for(let i=0;i<4;i++){
+            const idx=row+i*4;
+            const w=wx[i]*wyj;
+            r+=srcData[idx]*w;g+=srcData[idx+1]*w;b+=srcData[idx+2]*w;
+          }
+        }
+        od[oi]=Math.max(0,Math.min(255,r));
+        od[oi+1]=Math.max(0,Math.min(255,g));
+        od[oi+2]=Math.max(0,Math.min(255,b));
+        od[oi+3]=255;
+      }else{
+        const idx=(y0*sw+x0)*4;
+        od[oi]=srcData[idx];od[oi+1]=srcData[idx+1];od[oi+2]=srcData[idx+2];od[oi+3]=255;
+      }
+    }
+  }
+
+  if(enhanceWhite){
+    const gCols=3, gRows=4;
+    const gridR=Array.from({length:gRows},()=>new Float32Array(gCols));
+    const gridG=Array.from({length:gRows},()=>new Float32Array(gCols));
+    const gridB=Array.from({length:gRows},()=>new Float32Array(gCols));
+    const border=Math.round(Math.min(outW,outH)*0.048);
+    let globalR=220,globalG=220,globalB=218;
+    const allR=[],allG=[],allB=[];
+    for(let gy=0;gy<gRows;gy++){
+      for(let gx=0;gx<gCols;gx++){
+        const xStart=Math.floor(gx*outW/gCols), xEnd=Math.floor((gx+1)*outW/gCols);
+        const yStart=Math.floor(gy*outH/gRows), yEnd=Math.floor((gy+1)*outH/gRows);
+        const rs=[],gs=[],bs=[];
+        for(let y=Math.max(4,yStart);y<Math.min(outH-4,yEnd);y+=3){
+          for(let x=Math.max(4,xStart);x<Math.min(outW-4,xEnd);x+=3){
+            if(x<border||x>outW-border||y<border||y>outH-border||y>outH*0.82){
+              const i=(y*outW+x)*4;
+              if(od[i]>135&&od[i+1]>135&&od[i+2]>135&&Math.max(od[i],od[i+1],od[i+2])-Math.min(od[i],od[i+1],od[i+2])<38){
+                rs.push(od[i]);gs.push(od[i+1]);bs.push(od[i+2]);
+                allR.push(od[i]);allG.push(od[i+1]);allB.push(od[i+2]);
+              }
+            }
+          }
+        }
+        if(rs.length>12){
+          rs.sort((a,b)=>a-b);gs.sort((a,b)=>a-b);bs.sort((a,b)=>a-b);
+          const p80=Math.floor(rs.length*0.80);
+          gridR[gy][gx]=rs[p80];gridG[gy][gx]=gs[p80];gridB[gy][gx]=bs[p80];
+        }
+      }
+    }
+    if(allR.length>20){
+      allR.sort((a,b)=>a-b);allG.sort((a,b)=>a-b);allB.sort((a,b)=>a-b);
+      const gp=Math.floor(allR.length*0.80);
+      globalR=allR[gp];globalG=allG[gp];globalB=allB[gp];
+    }
+    for(let gy=0;gy<gRows;gy++)for(let gx=0;gx<gCols;gx++){
+      if(!gridR[gy][gx]){gridR[gy][gx]=globalR;gridG[gy][gx]=globalG;gridB[gy][gx]=globalB}
+    }
+
+    const lumSamples=[];
+    const ix0=Math.round(outW*0.08), ix1=Math.round(outW*0.92);
+    const iy0=Math.round(outH*0.06), iy1=Math.round(outH*0.76);
+    for(let y=iy0;y<iy1;y+=5){
+      for(let x=ix0;x<ix1;x+=5){
+        const i=(y*outW+x)*4;
+        lumSamples.push(0.299*od[i]+0.587*od[i+1]+0.114*od[i+2]);
+      }
+    }
+    lumSamples.sort((a,b)=>a-b);
+    const blackFloor=lumSamples.length?Math.min(28,Math.max(0,lumSamples[Math.floor(lumSamples.length*0.02)]-4)):0;
+
+    for(let y=0;y<outH;y++){
+      const gyf=Math.max(0,Math.min(gRows-1.001,(y/outH)*(gRows-1)));
+      const gy0=Math.floor(gyf), fy=gyf-gy0;
+      for(let x=0;x<outW;x++){
+        const gxf=Math.max(0,Math.min(gCols-1.001,(x/outW)*(gCols-1)));
+        const gx0=Math.floor(gxf), fx=gxf-gx0;
+        const wr=(gridR[gy0][gx0]*(1-fx)+gridR[gy0][gx0+1]*fx)*(1-fy)+(gridR[gy0+1][gx0]*(1-fx)+gridR[gy0+1][gx0+1]*fx)*fy;
+        const wg=(gridG[gy0][gx0]*(1-fx)+gridG[gy0][gx0+1]*fx)*(1-fy)+(gridG[gy0+1][gx0]*(1-fx)+gridG[gy0+1][gx0+1]*fx)*fy;
+        const wb=(gridB[gy0][gx0]*(1-fx)+gridB[gy0][gx0+1]*fx)*(1-fy)+(gridB[gy0+1][gx0]*(1-fx)+gridB[gy0+1][gx0+1]*fx)*fy;
+
+        const sr=Math.min(1.30,250/Math.max(155,wr));
+        const sg=Math.min(1.30,249/Math.max(155,wg));
+        const sb=Math.min(1.30,246/Math.max(155,wb));
+
+        const i=(y*outW+x)*4;
+        let r=od[i]*sr, g=od[i+1]*sg, b=od[i+2]*sb;
+
+        if(x>=ix0&&x<=ix1&&y>=iy0&&y<=iy1){
+          const yv=0.299*r+0.587*g+0.114*b;
+          const mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+          const sat=mx>0?(mx-mn)/mx:0;
+          if(blackFloor>4){
+            const stretch=255/(255-blackFloor*0.65);
+            r=Math.max(0,(r-blackFloor*0.65)*stretch);
+            g=Math.max(0,(g-blackFloor*0.65)*stretch);
+            b=Math.max(0,(b-blackFloor*0.65)*stretch);
+          }
+          if(yv>192&&sat<0.18){
+            const glareFactor=(yv-192)/63*(1-sat/0.18);
+            const pull=1-0.09*glareFactor;
+            r*=pull;g*=pull;b*=pull;
+          }
+          const avg=(r+g+b)/3;
+          r=avg+(r-avg)*1.08;
+          g=avg+(g-avg)*1.08;
+          b=avg+(b-avg)*1.08;
+        }
+        od[i]=Math.max(0,Math.min(255,Math.round(r)));
+        od[i+1]=Math.max(0,Math.min(255,Math.round(g)));
+        od[i+2]=Math.max(0,Math.min(255,Math.round(b)));
+      }
+    }
+
+    // 清晰度增强（0.26 微锐化）
+    const copy=new Uint8ClampedArray(od);
+    const amt=0.26;
+    for(let y=1;y<outH-1;y++){
+      for(let x=1;x<outW-1;x++){
+        const i=(y*outW+x)*4;
+        for(let c=0;c<3;c++){
+          const blur=(copy[i-4+c]+copy[i+4+c]+copy[i-outW*4+c]+copy[i+outW*4+c])*0.25;
+          od[i+c]=Math.max(0,Math.min(255,Math.round(copy[i+c]+(copy[i+c]-blur)*amt)));
+        }
+      }
+    }
+  }
+  octx.putImageData(outImg,0,0);
+  return oc;
+}
+
+function canvasToFile(canvas,name){
+  return new Promise(resolve=>{
+    canvas.toBlob(blob=>{
+      const cleanName=name.replace(/\.[^.]+$/,'')+'_scan.jpg';
+      resolve({blob,file:new File([blob],cleanName,{type:'image/jpeg'}),url:URL.createObjectURL(blob),name:cleanName});
+    },'image/jpeg',0.95);
+  });
+}
+
+function renderScannerQueue(){
+  const box=$('scannerQueue'), st=$('scannerStatusText');
+  if(!box)return;
+  box.innerHTML='';
+  if(st)st.textContent=scannerState.items.length?`已扫描 ${scannerState.items.length} 张拍立得`:'待选入照片';
+  scannerState.items.forEach((it,idx)=>{
+    const card=document.createElement('div');card.className='scan-card';
+    const badgeTxt=it.manual?'已微调':(it.autoFound?'自动矫正':'待调四角');
+    const badgeCls=it.manual||it.autoFound?'done':'';
+    card.innerHTML=`
+      <div class="scan-thumb-wrap">
+        <img src="${it.scanUrl}" alt="${esc(it.name)}">
+        <span class="scan-badge ${badgeCls}">${badgeTxt}</span>
+      </div>
+      <div class="scan-card-btns">
+        <button type="button" class="scan-mini-btn" data-act="edit">✂️ 调四角</button>
+        <button type="button" class="scan-mini-btn" data-act="dl">⬇ 下载</button>
+      </div>
+      <button type="button" class="scan-mini-btn del" data-act="del" style="width:100%">删除这张</button>
+    `;
+    card.querySelector('[data-act="edit"]').onclick=()=>openScannerCropModal(idx);
+    card.querySelector('[data-act="dl"]').onclick=()=>{
+      const a=document.createElement('a');a.href=it.scanUrl;a.download=it.name;a.click();
+    };
+    card.querySelector('[data-act="del"]').onclick=()=>{
+      if(it.scanUrl)URL.revokeObjectURL(it.scanUrl);
+      scannerState.items.splice(idx,1);
+      renderScannerQueue();
+    };
+    box.append(card);
+  });
+}
+
+async function handleScannerFiles(rawFiles){
+  const files=(rawFiles||[]).filter(isImageFile);
+  if(!files.length)return;
+  const enhance=$('scannerAutoEnhance')?$('scannerAutoEnhance').checked:true;
+  const st=$('scannerStatusText');
+  if(st)st.textContent=`正在批量识别并矫正 ${files.length} 张…`;
+  for(const f of files){
+    try{
+      const img=await loadImgFromFile(f);
+      const det=detectChekiQuad(img);
+      const outCanvas=warpChekiCanvas(img,det.quad,enhance);
+      const res=await canvasToFile(outCanvas,f.name||'cheki');
+      scannerState.items.push({img,quad:det.quad,autoFound:det.autoFound,origName:f.name||'cheki',name:res.name,scanFile:res.file,scanUrl:res.url,manual:false});
+    }catch(e){console.error(e)}
+  }
+  renderScannerQueue();
+  toast(`已完成 ${files.length} 张拍立得扫描，可点「调四角」微调 ✿`);
+}
+
+function drawScannerEditOverlay(){
+  const it=scannerState.items[scannerState.editingIdx];
+  const cv=$('scannerEditCanvas');if(!it||!cv)return;
+  const ctx=cv.getContext('2d');
+  const iw=it.img.naturalWidth||it.img.width, ih=it.img.naturalHeight||it.img.height;
+  const maxW=Math.min(760,window.innerWidth-48), maxH=Math.round(window.innerHeight*0.58);
+  const scale=Math.min(1,maxW/iw,maxH/ih);
+  cv.width=Math.round(iw*scale);cv.height=Math.round(ih*scale);
+  scannerState.viewScale=scale;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.drawImage(it.img,0,0,cv.width,cv.height);
+
+  ctx.save();
+  ctx.fillStyle='rgba(20,26,20,0.45)';
+  ctx.beginPath();
+  ctx.rect(0,0,cv.width,cv.height);
+  const pts=it.quad.map(p=>({x:p.x*scale,y:p.y*scale}));
+  ctx.moveTo(pts[0].x,pts[0].y);
+  ctx.lineTo(pts[3].x,pts[3].y);
+  ctx.lineTo(pts[2].x,pts[2].y);
+  ctx.lineTo(pts[1].x,pts[1].y);
+  ctx.closePath();
+  ctx.fill('evenodd');
+  ctx.restore();
+
+  ctx.strokeStyle='#88c27f';ctx.lineWidth=2.5;
+  ctx.beginPath();
+  pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+  ctx.closePath();ctx.stroke();
+
+  pts.forEach((p,i)=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,14,0,Math.PI*2);
+    ctx.fillStyle=scannerState.dragCorner===i?'#e57a72':'#6d8c69';ctx.fill();
+    ctx.lineWidth=2.5;ctx.strokeStyle='#fffefb';ctx.stroke();
+    ctx.fillStyle='#fffefb';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(String(i+1),p.x,p.y);
+  });
+}
+
+function openScannerCropModal(idx){
+  const it=scannerState.items[idx];if(!it)return;
+  scannerState.editingIdx=idx;
+  scannerState.dragCorner=-1;
+  $('scannerCropModal').classList.add('show');
+  setTimeout(drawScannerEditOverlay,30);
+}
+
+(function bindScannerUI(){
+  const inp=$('scannerFileInput'), drop=$('scannerDrop');
+  if(inp)inp.onchange=()=>{handleScannerFiles([...inp.files]);inp.value=''};
+  if(drop){
+    drop.ondragover=e=>{e.preventDefault();drop.classList.add('dragover')};
+    drop.ondragleave=()=>drop.classList.remove('dragover');
+    drop.ondrop=e=>{e.preventDefault();drop.classList.remove('dragover');handleScannerFiles([...e.dataTransfer.files])};
+  }
+  const cv=$('scannerEditCanvas');
+  if(cv){
+    const getPos=e=>{
+      const r=cv.getBoundingClientRect();
+      const pt=e.touches?e.touches[0]:e;
+      return {x:(pt.clientX-r.left)*(cv.width/r.width),y:(pt.clientY-r.top)*(cv.height/r.height)};
+    };
+    const down=e=>{
+      const it=scannerState.items[scannerState.editingIdx];if(!it)return;
+      const p=getPos(e), sc=scannerState.viewScale;
+      let best=-1,bestD=38;
+      it.quad.forEach((qp,i)=>{
+        const d=Math.hypot(qp.x*sc-p.x,qp.y*sc-p.y);
+        if(d<bestD){bestD=d;best=i}
+      });
+      if(best!==-1){scannerState.dragCorner=best;e.preventDefault();drawScannerEditOverlay()}
+    };
+    const move=e=>{
+      if(scannerState.dragCorner===-1)return;
+      const it=scannerState.items[scannerState.editingIdx];if(!it)return;
+      const p=getPos(e), sc=scannerState.viewScale;
+      const iw=it.img.naturalWidth||it.img.width, ih=it.img.naturalHeight||it.img.height;
+      it.quad[scannerState.dragCorner]={
+        x:Math.max(0,Math.min(iw,p.x/sc)),
+        y:Math.max(0,Math.min(ih,p.y/sc))
+      };
+      e.preventDefault();drawScannerEditOverlay();
+    };
+    const up=()=>{scannerState.dragCorner=-1;drawScannerEditOverlay()};
+    cv.addEventListener('mousedown',down);window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
+    cv.addEventListener('touchstart',down,{passive:false});window.addEventListener('touchmove',move,{passive:false});window.addEventListener('touchend',up);
+  }
+  if($('scannerRedetectBtn'))$('scannerRedetectBtn').onclick=()=>{
+    const it=scannerState.items[scannerState.editingIdx];if(!it)return;
+    it.quad=detectChekiQuad(it.img).quad;drawScannerEditOverlay();
+  };
+  if($('scannerResetQuadBtn'))$('scannerResetQuadBtn').onclick=()=>{
+    const it=scannerState.items[scannerState.editingIdx];if(!it)return;
+    it.quad=defaultChekiQuad(it.img.naturalWidth||it.img.width,it.img.naturalHeight||it.img.height);
+    drawScannerEditOverlay();
+  };
+  if($('scannerApplyQuadBtn'))$('scannerApplyQuadBtn').onclick=async()=>{
+    const it=scannerState.items[scannerState.editingIdx];if(!it)return;
+    const enhance=$('scannerAutoEnhance')?$('scannerAutoEnhance').checked:true;
+    const oc=warpChekiCanvas(it.img,it.quad,enhance);
+    const res=await canvasToFile(oc,it.origName);
+    if(it.scanUrl)URL.revokeObjectURL(it.scanUrl);
+    it.scanFile=res.file;it.scanUrl=res.url;it.name=res.name;it.manual=true;
+    $('scannerCropModal').classList.remove('show');renderScannerQueue();
+    toast('已按新四角重新矫正 ✿');
+  };
+  if($('scannerClearBtn'))$('scannerClearBtn').onclick=()=>{
+    scannerState.items.forEach(it=>it.scanUrl&&URL.revokeObjectURL(it.scanUrl));
+    scannerState.items=[];renderScannerQueue();
+  };
+  async function rescanAllScannerItems(){
+    if(!scannerState.items.length){toast('队列里还没有拍立得哦');return}
+    const enhance=$('scannerAutoEnhance')?$('scannerAutoEnhance').checked:true;
+    for(const it of scannerState.items){
+      const oc=warpChekiCanvas(it.img,it.quad,enhance);
+      const res=await canvasToFile(oc,it.origName);
+      if(it.scanUrl)URL.revokeObjectURL(it.scanUrl);
+      it.scanFile=res.file;it.scanUrl=res.url;it.name=res.name;
+    }
+    renderScannerQueue();
+    toast('已按当前设置重新处理全部拍立得 ✿');
+  }
+  if($('scannerRescanAllBtn'))$('scannerRescanAllBtn').onclick=rescanAllScannerItems;
+  if($('scannerAutoEnhance'))$('scannerAutoEnhance').onchange=()=>{if(scannerState.items.length)rescanAllScannerItems()};
+  if($('scannerDownloadAllBtn'))$('scannerDownloadAllBtn').onclick=()=>{
+    if(!scannerState.items.length){toast('还没有已扫描的拍立得哦');return}
+    scannerState.items.forEach((it,i)=>setTimeout(()=>{
+      const a=document.createElement('a');a.href=it.scanUrl;a.download=it.name;a.click();
+    },i*220));
+  };
+  if($('scannerImportBtn'))$('scannerImportBtn').onclick=()=>{
+    if(!scannerState.items.length){toast('请先选择拍立得照片完成扫描');return}
+    const files=scannerState.items.map(it=>it.scanFile);
+    openEditor();
+    loadBatchFilesIntoSorter(files);
+    toast(`已将 ${files.length} 张扫描图送入分拣台 🍅`);
+  };
+})();
+
+// ===== 推活排行 · 初遇与相伴纪念弹窗 =====
+async function openIdolMilestone(idolName,groupName){
+  const name=(idolName||'未命名成员').trim();
+  const group=(groupName||'独立 / 未填写团体').trim();
+  const list=photos.filter(p=>(p.idol||'').trim()===name);
+  if(!list.length){toast('暂时还没有这位小偶像的拍立得记录');return}
+
+  const th=getIdolTheme(name);
+  $('msDot').style.background=th.c;
+  $('msTitle').textContent=name;
+  $('msGroupBadge').textContent=group;
+
+  const parseDay=p=>{
+    const m=String(p.date||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(!m)return null;
+    return new Date(Number(m[1]),Number(m[2])-1,Number(m[3])).getTime();
+  };
+  const dated=[...list].filter(p=>parseDay(p)!==null).sort((a,b)=>parseDay(a)-parseDay(b)||(a.createdAt||0)-(b.createdAt||0));
+  const fallback=[...list].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  const earliest=dated.length?dated[0]:fallback[0];
+  const latest=dated.length?dated[dated.length-1]:fallback[fallback.length-1];
+  const favCount=list.filter(p=>!!p.fav).length;
+
+  const eMs=parseDay(earliest);
+  if(eMs!==null){
+    const now=new Date();
+    const todayMs=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+    const days=Math.max(1,Math.floor((todayMs-eMs)/86400000)+1);
+    $('msDaysHeadline').innerHTML=`与 ${esc(name)} 相识的第 <span>${days}</span> 天`;
+    $('msSummarySub').textContent=`初遇于 ${earliest.date} · 共珍藏 ${list.length} 张拍立得 · ★ ${favCount} 张星标`;
+  }else{
+    $('msDaysHeadline').innerHTML=`与 ${esc(name)} 的珍藏回忆`;
+    $('msSummarySub').textContent=`暂未填写拍摄日期（补充日期即可计算相识天数） · 共 ${list.length} 张拍立得 · ★ ${favCount} 张星标`;
+  }
+
+  const pairBox=$('msPairBox');
+  pairBox.innerHTML='';
+  const cards=[
+    {p:earliest,cls:'first',label:'🌱 最早的一张 · 初遇纪念'},
+    {p:latest,cls:'latest',label:list.length===1?'🌷 唯一珍藏 · 期待下一次见面':'🌷 最晚的一张 · 最近相伴'}
+  ];
+  for(const c of cards){
+    const el=document.createElement('div');el.className='milestone-cheki';
+    const tag=document.createElement('span');tag.className=`milestone-tag ${c.cls}`;tag.textContent=c.label;
+    const frame=document.createElement('div');frame.className='milestone-frame';
+    const im=document.createElement('img');setLazyImg(im,c.p);frame.append(im);
+    const meta=document.createElement('div');meta.className='milestone-meta';
+    meta.innerHTML=`<strong>${esc(c.p.date||'未记录日期')}${c.p.event?' · '+esc(c.p.event):''}</strong><small>${esc(c.p.note||'点击可放大翻转查看这张拍立得 ✿')}</small>`;
+    el.append(tag,frame,meta);
+    el.onclick=()=>{$('idolMilestoneModal').classList.remove('show');openViewer(c.p)};
+    pairBox.append(el);
+  }
+
+  $('msGoBinderBtn').onclick=()=>{
+    $('idolMilestoneModal').classList.remove('show');
+    jumpToIdolBlog(group,name);
+  };
+  $('idolMilestoneModal').classList.add('show');
+}
 
 // 4. 推活排行：年度 TOP9 殿堂 + 数量总榜 + 月度出勤 + 印章馆
 function getPhotoYear(p){
@@ -1879,7 +2840,7 @@ function renderTop9(){
     const foot=document.createElement('div');
     foot.innerHTML=`<div class="top9-info"><div class="top9-name"><i class="top9-dot" style="background:${th.c}"></i>${esc(item.name)}</div></div><div class="top9-group">${esc(item.group)}</div>`;
     card.append(foot);
-    card.onclick=()=>jumpToIdolBlog(item.group,item.name);
+    card.onclick=()=>openIdolMilestone(item.name,item.group);
     grid.append(card);
   }
 }
@@ -1906,7 +2867,7 @@ function renderIdolLeaderboard(){
     mid.innerHTML=`<div class="lb-title"><i class="top9-dot" style="background:${th.c}"></i><span>${esc(s.name)}</span></div><div class="lb-sub">${esc(s.group)}${s.latestDate?' · 最近 '+esc(s.latestDate):''}</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:${barW}%;background:${th.c}"></div></div>`;
     const val=document.createElement('div');val.className='lb-val';val.innerHTML=`${s.count} 张<small>${pct}%</small>`;
     row.append(num,av,mid,val);
-    row.onclick=()=>jumpToIdolBlog(s.group,s.name);
+    row.onclick=()=>openIdolMilestone(s.name,s.group);
     box.append(row);
   });
 }
@@ -2064,8 +3025,9 @@ function openEditor(p=null){
   $('editor').classList.add('show');
 }
 
-$('photoFile').onchange=()=>{
-  const files=[...$('photoFile').files].filter(isImageFile);
+$('photoFile').onchange=()=>loadBatchFilesIntoSorter([...$('photoFile').files]);
+function loadBatchFilesIntoSorter(rawFiles){
+  const files=(rawFiles||[]).filter(isImageFile);
   if(!files.length)return;
   const h=loadHistory();
   const idolToGroup={};
@@ -2610,6 +3572,352 @@ updatePinUI();
 if(!readOnlyMode&&localStorage.getItem(PIN_KEY))$('lockScreen').classList.add('show');
 await refresh();
 
+
+// ========== 主题装扮工坊 ==========
+const SITE_THEME_KEY='cheki-site-theme';
+const SITE_ICON_KEY='cheki-site-icon';
+const SITE_ICON_AUTO_KEY='cheki-site-icon-auto';
+
+const THEME_ICONS={
+  heart:`<svg viewBox="0 0 64 60" aria-hidden="true"><defs><linearGradient id="thHeart" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f2b2b8"/><stop offset="55%" stop-color="#e5929b"/><stop offset="100%" stop-color="#d87b86"/></linearGradient></defs><path d="M32 56C30.8 56 4 38.6 4 19.6 4 9.8 11.6 3 20.5 3c5.3 0 9.8 2.6 11.5 6.4C33.7 5.6 38.2 3 43.5 3 52.4 3 60 9.8 60 19.6 60 38.6 33.2 56 32 56z" fill="url(#thHeart)" stroke="#fffdf9" stroke-width="3"/></svg>`,
+  unicorn:`<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="18" ry="16" fill="#f8d0e0"/><circle cx="32" cy="24" r="12" fill="#fce4ec"/><path d="M32 8 L36 22 L28 22 Z" fill="#c9b6ff"/><path d="M20 18 Q14 12 10 20" stroke="#a8d8f0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 18 Q50 12 54 20" stroke="#f8b4d0" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="28" cy="23" r="2" fill="#5a4a6a"/><circle cx="36" cy="23" r="2" fill="#5a4a6a"/><path d="M30 28 Q32 30 34 28" stroke="#e080a0" stroke-width="1.5" fill="none"/><path d="M22 32 Q18 28 16 34" fill="#e8c4f0"/><path d="M42 32 Q46 28 48 34" fill="#c4e0f8"/></svg>`,
+  wings:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 36 Q18 20 8 28 Q16 34 22 40 Q26 44 32 42" fill="#e8e0f0" stroke="#c8b8d8" stroke-width="1.5"/><path d="M32 36 Q46 20 56 28 Q48 34 42 40 Q38 44 32 42" fill="#f0d8e8" stroke="#d8b8c8" stroke-width="1.5"/><circle cx="32" cy="38" r="6" fill="#f5c0d0"/><path d="M28 36 Q32 32 36 36" stroke="#fff" stroke-width="1.5" fill="none"/></svg>`,
+  bow:`<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="18" cy="32" rx="12" ry="10" fill="#f5d0e0"/><ellipse cx="46" cy="32" rx="12" ry="10" fill="#f5d0e0"/><circle cx="32" cy="32" r="7" fill="#e8a0b8"/><circle cx="32" cy="32" r="3.5" fill="#fff8f0"/><path d="M26 38 Q32 48 38 38" stroke="#d08098" stroke-width="2" fill="none"/><circle cx="28" cy="28" r="1.5" fill="#fff"/><circle cx="36" cy="28" r="1.5" fill="#fff"/><circle cx="32" cy="35" r="1.2" fill="#fff"/></svg>`,
+  palette:`<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="34" rx="22" ry="18" fill="#f5e6c8" stroke="#d4c4a0" stroke-width="2"/><circle cx="22" cy="28" r="5" fill="#e88"/><circle cx="34" cy="24" r="5" fill="#8be"/><circle cx="44" cy="30" r="5" fill="#8d8"/><circle cx="28" cy="40" r="5" fill="#e8c"/><circle cx="40" cy="42" r="4" fill="#fc8"/><circle cx="18" cy="38" r="3.5" fill="#a8e"/></svg>`,
+  canele:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 28 Q16 18 32 16 Q48 18 48 28 L46 48 Q32 54 18 48 Z" fill="#c47840"/><path d="M20 30 Q20 22 32 20 Q44 22 44 30 L42 46 Q32 50 22 46 Z" fill="#e8a060"/><ellipse cx="32" cy="28" rx="10" ry="4" fill="#f5c890" opacity=".6"/><path d="M24 36 Q32 40 40 36" stroke="#a06030" stroke-width="1.5" fill="none"/></svg>`,
+  shell:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 52 Q12 40 14 24 Q16 12 32 10 Q48 12 50 24 Q52 40 32 52" fill="#b8e8e0" stroke="#80c8c0" stroke-width="2"/><path d="M32 48 Q20 38 22 26 Q24 18 32 16" fill="none" stroke="#90d8d0" stroke-width="1.5"/><path d="M32 48 Q44 38 42 26 Q40 18 32 16" fill="none" stroke="#90d8d0" stroke-width="1.5"/><path d="M32 48 L32 16" stroke="#a0e0d8" stroke-width="1.2"/><circle cx="32" cy="30" r="3" fill="#e0f8f4"/></svg>`,
+  star:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 L36 26 L54 26 L40 38 L46 56 L32 44 L18 56 L24 38 L10 26 L28 26 Z" fill="#d4b0e8" stroke="#b890d0" stroke-width="1.5"/><path d="M32 18 L34 26 L42 26 L36 32 L38 40 L32 34 L26 40 L28 32 L22 26 L30 26 Z" fill="#f0e0f8" opacity=".7"/></svg>`,
+  strawberry:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54 Q14 40 16 24 Q18 14 32 12 Q46 14 48 24 Q50 40 32 54" fill="#f06070"/><path d="M24 14 Q28 6 32 10 Q36 6 40 14" fill="#6ab060"/><circle cx="24" cy="28" r="1.8" fill="#fff8"/><circle cx="36" cy="26" r="1.8" fill="#fff8"/><circle cx="28" cy="36" r="1.8" fill="#fff8"/><circle cx="38" cy="38" r="1.5" fill="#fff8"/><circle cx="22" cy="40" r="1.5" fill="#fff8"/></svg>`,
+  moon:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M36 8 A24 24 0 1 0 36 56 A18 18 0 1 1 36 8" fill="#e8d080"/><circle cx="42" cy="22" r="2" fill="#d0b860" opacity=".5"/><circle cx="48" cy="34" r="1.5" fill="#d0b860" opacity=".4"/><circle cx="40" cy="42" r="1.8" fill="#d0b860" opacity=".45"/></svg>`
+};
+
+const SITE_THEMES=[
+  {
+    id:'tomato',
+    name:'原味番茄花园',
+    emoji:'🍅',
+    desc:'鼠尾草绿 · 奶油纸点阵',
+    icon:'heart',
+    vars:{
+      '--cream':'#f6f3ec','--paper':'#fffefb','--ink':'#3c483b','--muted':'#858978',
+      '--green':'#6d8c69','--deep':'#445d42','--pink':'#e5b2ad','--peach':'#f2d4c2',
+      '--butter':'#f5e5ba','--line':'#e6dfd1','--shadow':'0 10px 30px #46533e14',
+      '--accent':'#6d8c69','--accent-soft':'#edf3ea'
+    },
+    bg:'radial-gradient(#dcd5c5 0.75px,transparent 0.75px)',
+    bgSize:'20px 20px',
+    bgColor:'#f6f3ec',
+    cardRadius:'24px',
+    night:false,
+    preview:'linear-gradient(145deg,#f6f3ec 0%,#edf3ea 100%)'
+  },
+  {
+    id:'unicorn',
+    name:'梦幻粉蓝独角兽',
+    emoji:'🦄',
+    desc:'淡樱粉蓝柔雾渐变 · 星星点阵',
+    icon:'unicorn',
+    vars:{
+      '--cream':'#f8f0f6','--paper':'#fffbfd','--ink':'#4a3d52','--muted':'#9a8aa0',
+      '--green':'#a88bb8','--deep':'#6b5578','--pink':'#f0b8d0','--peach':'#f5d0e0',
+      '--butter':'#e8d8f0','--line':'#ead8e8','--shadow':'0 10px 30px #8a6a9018',
+      '--accent':'#b8a0e0','--accent-soft':'#f5eef8'
+    },
+    bg:'radial-gradient(circle at 20% 30%,#f8d0e855 0%,transparent 40%),radial-gradient(circle at 80% 70%,#c8e0f855 0%,transparent 40%),radial-gradient(#d8c0e8 1px,transparent 1px)',
+    bgSize:'auto,auto,24px 24px',
+    bgColor:'#f5eef8',
+    cardRadius:'22px',
+    night:false,
+    preview:'linear-gradient(135deg,#f8e0f0 0%,#e0e8f8 100%)'
+  },
+  {
+    id:'y2k',
+    name:'千禧 Y2K 灰粉',
+    emoji:'🪽',
+    desc:'冷银灰网格 · 甜酷芭比粉高光',
+    icon:'wings',
+    vars:{
+      '--cream':'#f0eef2','--paper':'#faf8fc','--ink':'#3a3540','--muted':'#8a8490',
+      '--green':'#d08098','--deep':'#5a4a58','--pink':'#f0a0b8','--peach':'#f5c0d0',
+      '--butter':'#e8e0e8','--line':'#ddd8e0','--shadow':'0 10px 28px #6a5a7014',
+      '--accent':'#e090a8','--accent-soft':'#f8e8ee'
+    },
+    bg:'linear-gradient(#ddd8e0 1px,transparent 1px),linear-gradient(90deg,#ddd8e0 1px,transparent 1px)',
+    bgSize:'18px 18px',
+    bgColor:'#f0eef2',
+    cardRadius:'16px',
+    night:false,
+    preview:'linear-gradient(145deg,#e8e4ec 0%,#f5d0dc 100%)'
+  },
+  {
+    id:'rococo',
+    name:'洛可可甜美蕾丝',
+    emoji:'🎀',
+    desc:'奶杏香槟玫瑰 · 虚线蕾丝边框',
+    icon:'bow',
+    vars:{
+      '--cream':'#f8f2ea','--paper':'#fffdf9','--ink':'#5a4a40','--muted':'#a09080',
+      '--green':'#c8a080','--deep':'#7a5a48','--pink':'#e8b8a8','--peach':'#f0d0c0',
+      '--butter':'#f5e8d0','--line':'#e8d8c8','--shadow':'0 10px 28px #8a6a5014',
+      '--accent':'#d4a090','--accent-soft':'#f8eee6'
+    },
+    bg:'radial-gradient(ellipse at 50% 0%,#f5e0d0aa 0%,transparent 50%),repeating-linear-gradient(0deg,transparent,transparent 11px,#e8d8c855 11px,#e8d8c855 12px)',
+    bgSize:'auto,100% 24px',
+    bgColor:'#f8f2ea',
+    cardRadius:'20px',
+    night:false,
+    preview:'linear-gradient(145deg,#f8f0e4 0%,#f0d8c8 100%)'
+  },
+  {
+    id:'crayon',
+    name:'童稚油画手绘',
+    emoji:'🎨',
+    desc:'暖鹅黄画布纹 · 蜡笔手绘边框',
+    icon:'palette',
+    vars:{
+      '--cream':'#f8f4e0','--paper':'#fffef5','--ink':'#4a4030','--muted':'#9a8a70',
+      '--green':'#c8a850','--deep':'#6a5a38','--pink':'#e8b070','--peach':'#f0d0a0',
+      '--butter':'#f5e8b0','--line':'#e8dcb0','--shadow':'0 10px 28px #8a7a4014',
+      '--accent':'#d4b060','--accent-soft':'#f8f0d8'
+    },
+    bg:'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 100 100\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.75\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\' opacity=\'0.06\'/%3E%3C/svg%3E")',
+    bgSize:'180px 180px',
+    bgColor:'#f8f4e0',
+    cardRadius:'18px',
+    night:false,
+    preview:'linear-gradient(145deg,#f8f0c8 0%,#f0e0a0 100%)'
+  },
+  {
+    id:'canele',
+    name:'可露丽粉棕甜品',
+    emoji:'🍮',
+    desc:'焦糖可可棕 · 草莓奶油格子',
+    icon:'canele',
+    vars:{
+      '--cream':'#f5ebe0','--paper':'#fffaf5','--ink':'#4a3828','--muted':'#9a8070',
+      '--green':'#c08050','--deep':'#6a4a30','--pink':'#e8a080','--peach':'#f0c0a0',
+      '--butter':'#f0d8b0','--line':'#e8d0b8','--shadow':'0 10px 28px #8a604014',
+      '--accent':'#d09060','--accent-soft':'#f8eee4'
+    },
+    bg:'linear-gradient(45deg,#e8d0b844 25%,transparent 25%),linear-gradient(-45deg,#e8d0b844 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e8d0b844 75%),linear-gradient(-45deg,transparent 75%,#e8d0b844 75%)',
+    bgSize:'22px 22px',
+    bgColor:'#f5ebe0',
+    cardRadius:'20px',
+    night:false,
+    preview:'linear-gradient(145deg,#f0e0d0 0%,#e8c0a0 100%)'
+  },
+  {
+    id:'mint',
+    name:'海盐苏打薄荷',
+    emoji:'🌊',
+    desc:'冰川薄荷绿 · 清透气泡海盐蓝',
+    icon:'shell',
+    vars:{
+      '--cream':'#e8f4f2','--paper':'#f5fcfa','--ink':'#2a4848','--muted':'#6a9090',
+      '--green':'#60b0a8','--deep':'#3a6868','--pink':'#a0d0c8','--peach':'#c0e8e0',
+      '--butter':'#d0ece8','--line':'#c0dcd8','--shadow':'0 10px 28px #40808014',
+      '--accent':'#70c0b8','--accent-soft':'#e0f4f0'
+    },
+    bg:'radial-gradient(circle at 15% 20%,#b0e8e055 0%,transparent 35%),radial-gradient(circle at 85% 75%,#a0d8f055 0%,transparent 40%),radial-gradient(#a0d0c8 1.2px,transparent 1.2px)',
+    bgSize:'auto,auto,28px 28px',
+    bgColor:'#e8f4f2',
+    cardRadius:'24px',
+    night:false,
+    preview:'linear-gradient(145deg,#d0ece8 0%,#b0d8e8 100%)'
+  },
+  {
+    id:'taro',
+    name:'芋泥波波奶紫',
+    emoji:'🫐',
+    desc:'香芋奶紫 · 软糯加厚圆角',
+    icon:'star',
+    vars:{
+      '--cream':'#f0eaf4','--paper':'#faf6fc','--ink':'#3a3048','--muted':'#8a8098',
+      '--green':'#a080c0','--deep':'#5a4870','--pink':'#d0b0e0','--peach':'#e0c8f0',
+      '--butter':'#e8d8f0','--line':'#ddd0e8','--shadow':'0 10px 28px #6a509014',
+      '--accent':'#b090d0','--accent-soft':'#f0e8f8'
+    },
+    bg:'radial-gradient(#d0c0e0 1.5px,transparent 1.5px)',
+    bgSize:'16px 16px',
+    bgColor:'#f0eaf4',
+    cardRadius:'28px',
+    night:false,
+    preview:'linear-gradient(145deg,#e8e0f0 0%,#d0b8e0 100%)'
+  },
+  {
+    id:'strawberry',
+    name:'草莓牛奶波点',
+    emoji:'🍓',
+    desc:'鲜奶白底 · 草莓奶昔大波点',
+    icon:'strawberry',
+    vars:{
+      '--cream':'#fff5f5','--paper':'#fffafb','--ink':'#4a3038','--muted':'#a08088',
+      '--green':'#e08090','--deep':'#8a4050','--pink':'#f0a0b0','--peach':'#f8c0c8',
+      '--butter':'#f8d8d8','--line':'#f0d0d4','--shadow':'0 10px 28px #a0506014',
+      '--accent':'#e890a0','--accent-soft':'#fff0f2'
+    },
+    bg:'radial-gradient(#f0a0b0 2.5px,transparent 2.5px)',
+    bgSize:'22px 22px',
+    bgColor:'#fff8f8',
+    cardRadius:'20px',
+    night:false,
+    preview:'linear-gradient(145deg,#fff0f2 0%,#f8c0c8 100%)'
+  },
+  {
+    id:'night',
+    name:'静谧星夜手账',
+    emoji:'🌙',
+    desc:'深邃午夜蓝 · 柔光月牙金',
+    icon:'moon',
+    vars:{
+      '--cream':'#121820','--paper':'#1a2230','--ink':'#d0d6e4','--muted':'#8890a8',
+      '--green':'#c0a050','--deep':'#e8d890','--pink':'#a080c0','--peach':'#8090b0',
+      '--butter':'#3a4058','--line':'#2e3a52','--shadow':'0 10px 30px #00000040',
+      '--accent':'#d0b060','--accent-soft':'#252e42'
+    },
+    bg:'radial-gradient(#e8d080 1px,transparent 1px),radial-gradient(#a0b0d0 0.6px,transparent 0.6px)',
+    bgSize:'40px 40px,18px 18px',
+    bgColor:'#0e141c',
+    cardRadius:'18px',
+    night:true,
+    preview:'linear-gradient(145deg,#1a2230 0%,#0e141c 60%,#c0a05033 100%)'
+  }
+];
+
+function applySiteTheme(themeId){
+  const theme=SITE_THEMES.find(t=>t.id===themeId)||SITE_THEMES[0];
+  const root=document.documentElement;
+  Object.entries(theme.vars).forEach(([k,v])=>root.style.setProperty(k,v));
+  document.body.style.backgroundColor=theme.bgColor;
+  document.body.style.backgroundImage=theme.bg;
+  document.body.style.backgroundSize=theme.bgSize;
+  document.body.classList.toggle('theme-night',!!theme.night);
+  document.body.classList.add('theme-applied');
+  // meta theme-color
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',theme.bgColor);
+  // card radius soft override
+  root.style.setProperty('--theme-radius',theme.cardRadius);
+  try{localStorage.setItem(SITE_THEME_KEY,theme.id)}catch(e){}
+  // auto icon
+  if(localStorage.getItem(SITE_ICON_AUTO_KEY)!=='0'){
+    applyFabIcon(theme.icon,true);
+  }
+  // refresh active cards in panel if open
+  renderThemeGrid();
+  return theme;
+}
+
+function applyFabIcon(iconId,fromAuto){
+  const svg=THEME_ICONS[iconId]||THEME_ICONS.heart;
+  const fab=document.getElementById('heartFab');
+  if(!fab)return;
+  // keep the + overlay
+  const iconSpan=fab.querySelector('.heart-fab-icon');
+  fab.innerHTML=svg+(iconSpan?iconSpan.outerHTML:'<span class="heart-fab-icon">＋</span>');
+  // fix gradient ids uniqueness
+  fab.querySelectorAll('[id]').forEach((el,i)=>{
+    const old=el.id;
+    const neu=old+'_fab'+i;
+    el.id=neu;
+    fab.querySelectorAll(`[fill="url(#${old})"]`).forEach(p=>p.setAttribute('fill',`url(#${neu})`));
+  });
+  if(!fromAuto){
+    try{localStorage.setItem(SITE_ICON_KEY,iconId)}catch(e){}
+  }
+  renderIconGrid();
+}
+
+function renderThemeGrid(){
+  const grid=document.getElementById('themeGrid');
+  if(!grid)return;
+  const cur=localStorage.getItem(SITE_THEME_KEY)||'tomato';
+  grid.innerHTML=SITE_THEMES.map(t=>`
+    <button type="button" class="theme-card ${t.id===cur?'active':''}" data-theme="${t.id}" style="color:${t.night?'#e8d890':'#4a3d3a'}">
+      <div class="theme-card-preview" style="background:${t.preview}"></div>
+      <div class="theme-card-content">
+        <div class="theme-card-emoji">${t.emoji}</div>
+        <div class="theme-card-name">${t.name}</div>
+        <div class="theme-card-desc">${t.desc}</div>
+      </div>
+      <span class="check-dot">✓</span>
+    </button>
+  `).join('');
+  grid.querySelectorAll('.theme-card').forEach(btn=>{
+    btn.onclick=()=>{
+      applySiteTheme(btn.dataset.theme);
+      toast(`已换装「${SITE_THEMES.find(t=>t.id===btn.dataset.theme)?.name||''}」✿`);
+    };
+  });
+}
+
+function renderIconGrid(){
+  const grid=document.getElementById('iconGrid');
+  if(!grid)return;
+  const auto=localStorage.getItem(SITE_ICON_AUTO_KEY)!=='0';
+  const curTheme=SITE_THEMES.find(t=>t.id===(localStorage.getItem(SITE_THEME_KEY)||'tomato'))||SITE_THEMES[0];
+  const curIcon=auto?curTheme.icon:(localStorage.getItem(SITE_ICON_KEY)||curTheme.icon);
+  const order=['heart','unicorn','wings','bow','palette','canele','shell','star','strawberry','moon'];
+  grid.innerHTML=order.map(id=>`
+    <button type="button" class="icon-pick ${id===curIcon?'active':''}" data-icon="${id}" title="${id}" ${auto?'disabled style="opacity:.55"':''}>
+      ${THEME_ICONS[id]}
+    </button>
+  `).join('');
+  if(!auto){
+    grid.querySelectorAll('.icon-pick').forEach(btn=>{
+      btn.onclick=()=>{
+        applyFabIcon(btn.dataset.icon,false);
+        toast('浮动图标已更换 ✿');
+      };
+    });
+  }
+}
+
+function openThemePanel(){
+  renderThemeGrid();
+  const autoChk=document.getElementById('iconAutoFollow');
+  if(autoChk)autoChk.checked=localStorage.getItem(SITE_ICON_AUTO_KEY)!=='0';
+  renderIconGrid();
+  document.getElementById('themePanelOverlay')?.classList.add('show');
+  document.getElementById('heartFabWrap')?.classList.remove('open');
+}
+function closeThemePanel(){
+  document.getElementById('themePanelOverlay')?.classList.remove('show');
+}
+
+// init theme on load
+(function initSiteTheme(){
+  const saved=localStorage.getItem(SITE_THEME_KEY)||'tomato';
+  applySiteTheme(saved);
+  if(localStorage.getItem(SITE_ICON_AUTO_KEY)==='0'){
+    const ic=localStorage.getItem(SITE_ICON_KEY);
+    if(ic)applyFabIcon(ic,false);
+  }
+})();
+
+document.getElementById('themeBtn')?.addEventListener('click',openThemePanel);
+document.getElementById('themePanelClose')?.addEventListener('click',closeThemePanel);
+document.getElementById('themePanelOverlay')?.addEventListener('click',e=>{
+  if(e.target.id==='themePanelOverlay')closeThemePanel();
+});
+document.getElementById('iconAutoFollow')?.addEventListener('change',e=>{
+  const on=e.target.checked;
+  try{localStorage.setItem(SITE_ICON_AUTO_KEY,on?'1':'0')}catch(err){}
+  if(on){
+    const t=SITE_THEMES.find(x=>x.id===(localStorage.getItem(SITE_THEME_KEY)||'tomato'))||SITE_THEMES[0];
+    applyFabIcon(t.icon,true);
+    toast('已开启：图标随主题自动切换');
+  }else{
+    toast('已关闭自动切换，可自由挑选图标');
+  }
+  renderIconGrid();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeThemePanel();
+});
+
+
+
 // 可随意拖动的爱心悬浮按钮（支持桌面端鼠标 & 手机端触控 + 位置记忆）
 const FAB_KEY='cheki-fab-pos';
 const fabWrap=$('heartFabWrap'), fabBtn=$('heartFab'), fabMenu=$('fabMenu');
@@ -2664,6 +3972,7 @@ fabBtn.addEventListener('pointercancel',()=>{fabBtn.classList.remove('dragging')
 document.addEventListener('click',e=>{if(!fabWrap.contains(e.target))fabWrap.classList.remove('open')});
 $('addBtn').addEventListener('click',()=>fabWrap.classList.remove('open'));
 $('backupBtn').addEventListener('click',()=>fabWrap.classList.remove('open'));
+$('themeBtn')?.addEventListener('click',()=>fabWrap.classList.remove('open'));
 
 
 // iOS PWA 安装提示与离线 Service Worker 安全注册
@@ -2678,7 +3987,7 @@ $('dismissIosTip')?.addEventListener('click',()=>{
   try{localStorage.setItem(IOS_TIP_KEY,'1')}catch(e){}
 });
 
-const SW_CODE=`const CACHE='tomato-cheki-v2';
+const SW_CODE=`const CACHE='tomato-cheki-v3-theme';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html']).catch(()=>{})));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});return res}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./'))))});`;

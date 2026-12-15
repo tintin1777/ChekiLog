@@ -1,4 +1,4 @@
-const CACHE = 'tomato-cheki-v2';
+const CACHE = 'tomato-cheki-v3-theme';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html']).catch(() => {})));
   self.skipWaiting();
